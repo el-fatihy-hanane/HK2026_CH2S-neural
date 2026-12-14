@@ -1,0 +1,5 @@
+[('key', 2), ('signature', 2), ('replay', 35), ('clock', 1804), ('pow', 721)]
+n1 2680 versions 2529 rejected ids absent
+n2 5343 versions 2529 rejected ids absent
+n3 5343 versions 2529 rejected ids absent
+PASS

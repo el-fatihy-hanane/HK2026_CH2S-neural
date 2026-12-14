@@ -1,0 +1,41 @@
+api  down
+cadvisor  up
+minio  up
+minio  down
+minio  up
+node  up
+postgres  down
+probes n1 up
+probes n2 down
+probes n3 up
+probes grafana up
+probes api up
+prometheus  up
+container_cpu_usage_seconds_total 1 ['__name__', 'cpu', 'id', 'instance', 'job'] Counter({'': 1})
+container_memory_working_set_bytes 1 ['__name__', 'id', 'instance', 'job'] Counter({'': 1})
+container_network_receive_bytes_total 20 ['__name__', 'id', 'instance', 'interface', 'job'] Counter({'': 20})
+container_start_time_seconds 1 ['__name__', 'id', 'instance', 'job'] Counter({'': 1})
+hk_db_rows_rejections 0 [] Counter()
+values []
+sum(hk_rejections_total) 0 [] Counter()
+abs(sum(hk_rejections_total) - hk_db_rows_rejections) 0 [] Counter()
+hk_db_hypertable_bytes 0 [] Counter()
+values []
+hk_pow_window_events 0 [] Counter()
+values []
+minio_cluster_usage_object_total 2 ['__name__', 'instance', 'job', 'node', 'server'] Counter({'': 2})
+hk_http_requests_total 0 [] Counter()
+values []
+hk_rejections_total 0 [] Counter()
+values []
+hk_logs_received_total 0 [] Counter()
+values []
+hk_logs_accepted_total 0 [] Counter()
+values []
+hk_pow_validations_total 0 [] Counter()
+values []
+hk_pow_difficulty 0 [] Counter()
+values []
+hk_batches_total 0 [] Counter()
+values []
+cadvisor:8080 service labels 0 SQL rows 0

@@ -1,0 +1,176 @@
+{
+ "hk_http_requests_total": {
+  "series": 17,
+  "low": 1.0,
+  "high": 305.0,
+  "hist_count": false
+ },
+ "hk_http_request_duration_seconds": {
+  "series": 10,
+  "low": 1.0,
+  "high": 439.0,
+  "hist_count": true
+ },
+ "hk_build_info": {
+  "series": 1,
+  "low": 1.0,
+  "high": 1.0,
+  "hist_count": false
+ },
+ "hk_custody_chain_length": {
+  "series": 1,
+  "low": 315.0,
+  "high": 315.0,
+  "hist_count": false
+ },
+ "hk_privacy_subjects": {
+  "series": 2,
+  "low": 2.0,
+  "high": 278.0,
+  "hist_count": false
+ },
+ "hk_integrity_incidents_open": {
+  "series": 1,
+  "low": 0.0,
+  "high": 0.0,
+  "hist_count": false
+ },
+ "hk_rejections_total": {
+  "series": 7,
+  "low": 0.0,
+  "high": 155.0,
+  "hist_count": false
+ },
+ "hk_pow_window_events": {
+  "series": 1,
+  "low": 0.0,
+  "high": 0.0,
+  "hist_count": false
+ },
+ "hk_replication_writes_total": {
+  "series": 6,
+  "low": 5.0,
+  "high": 538.0,
+  "hist_count": false
+ },
+ "hk_replication_pending_objects": {
+  "series": 3,
+  "low": 0.0,
+  "high": 0.0,
+  "hist_count": false
+ },
+ "hk_integrity_objects_verified_total": {
+  "series": 1,
+  "low": 11129.0,
+  "high": 11129.0,
+  "hist_count": false
+ },
+ "hk_integrity_verification_duration_seconds": {
+  "series": 1,
+  "low": 56.0,
+  "high": 56.0,
+  "hist_count": true
+ },
+ "hk_chain_valid": {
+  "series": 2,
+  "low": 1.0,
+  "high": 1.0,
+  "hist_count": false
+ },
+ "hk_audit_entries_total": {
+  "series": 10,
+  "low": 1.0,
+  "high": 11.0,
+  "hist_count": false
+ },
+ "hk_forensic_denials_total": {
+  "series": 5,
+  "low": 1.0,
+  "high": 3.0,
+  "hist_count": false
+ },
+ "hk_logs_received_total": {
+  "series": 1,
+  "low": 153292.0,
+  "high": 153292.0,
+  "hist_count": false
+ },
+ "hk_logs_accepted_total": {
+  "series": 1,
+  "low": 76711.0,
+  "high": 76711.0,
+  "hist_count": false
+ },
+ "hk_batches_total": {
+  "series": 2,
+  "low": 170.0,
+  "high": 269.0,
+  "hist_count": false
+ },
+ "hk_ingestion_seconds": {
+  "series": 1,
+  "low": 269.0,
+  "high": 269.0,
+  "hist_count": true
+ },
+ "hk_pow_validations_total": {
+  "series": 2,
+  "low": 155.0,
+  "high": 284.0,
+  "hist_count": false
+ },
+ "hk_pow_difficulty": {
+  "series": 1,
+  "low": 6.0,
+  "high": 6.0,
+  "hist_count": false
+ },
+ "hk_replication_lag_seconds": {
+  "series": 3,
+  "low": 0.0,
+  "high": 0.0,
+  "hist_count": false
+ },
+ "hk_storage_healthy": {
+  "series": 3,
+  "low": 1.0,
+  "high": 1.0,
+  "hist_count": false
+ },
+ "hk_integrity_last_verification_timestamp": {
+  "series": 1,
+  "low": 1797275504.992142,
+  "high": 1797275504.992142,
+  "hist_count": false
+ },
+ "hk_integrity_incidents_total": {
+  "series": 1,
+  "low": 1.0,
+  "high": 1.0,
+  "hist_count": false
+ },
+ "hk_restorations_total": {
+  "series": 1,
+  "low": 1.0,
+  "high": 1.0,
+  "hist_count": false
+ },
+ "hk_secret_redactions_total": {
+  "series": 4,
+  "low": 762.0,
+  "high": 1550.0,
+  "hist_count": false
+ },
+ "hk_privacy_erasure_total": {
+  "series": 2,
+  "low": 1.0,
+  "high": 3.0,
+  "hist_count": false
+ },
+ "hk_forensic_access_total": {
+  "series": 2,
+  "low": 4.0,
+  "high": 11.0,
+  "hist_count": false
+ }
+}

@@ -1,0 +1,16 @@
+141000
+282|141000|282|282
+pow|90
+probe 200 0.14 ['hk_pow_difficulty 6.0', 'hk_pow_window_events 8500.0']
+probe 200 0.063 ['hk_pow_difficulty 6.0', 'hk_pow_window_events 15000.0']
+probe 200 0.032 ['hk_pow_difficulty 6.0', 'hk_pow_window_events 15500.0']
+probe 200 0.047 ['hk_pow_difficulty 6.0', 'hk_pow_window_events 11500.0']
+accepted within schedule 0
+duration 10.59299999999348 rate submitted 4720.098178045008 accepted/s 472.0098178045008 codes Counter({429: 90, 202: 10}) client ms [1375.0, 2328.0, 2328.0] server ms [1365.29, 2254.82, 2254.82]
+probe 200 0.218 ['hk_pow_difficulty 6.0', 'hk_pow_window_events 0.0']
+146000
+292|146000|292|282
+n2|9
+n1|10
+n3|9
+pow|180

@@ -1,0 +1,1 @@
+fresh P256 + HK values, empty HOT shadow, spool, erase, audit, custody and rollback PASS

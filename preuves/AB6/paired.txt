@@ -1,0 +1,4 @@
+canonical_json 10.073588000000244 CPU ms
+canonical_event 2.8249864999998486 CPU ms
+pipeline False median SQL and commit ms 283.494 13.833
+pipeline True median SQL and commit ms 243.134 16.586

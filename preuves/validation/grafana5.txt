@@ -1,0 +1,14 @@
+hk_logs_received_total - 394 0.0 119578.0
+hk_logs_accepted_total - 394 0.0 74500.0
+hk_batches_total accepted 394 0.0 1562.0
+hk_batches_total rejected 394 0.0 106.0
+hk_ingestion_seconds_count - 394 0.0 1562.0
+hk_pow_validations_total accepted 394 0.0 1577.0
+hk_pow_validations_total rejected 394 0.0 91.0
+hk_pow_difficulty - 394 6.0 8.0
+hk_rejections_total clock 394 0.0 2.0
+hk_rejections_total key 394 0.0 1.0
+hk_rejections_total pow 394 0.0 91.0
+hk_rejections_total replay 394 0.0 11.0
+hk_rejections_total signature 394 0.0 1.0
+hk_pow_window_events - 394 0.0 28000.0

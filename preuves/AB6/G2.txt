@@ -1,0 +1,2 @@
+elapsed seconds 5.953
+G PASS

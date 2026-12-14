@@ -1,0 +1,11 @@
+means ms {"parse": 2.3573, "dispatch": 0.0546, "schema": 4.6922, "pow": 0.0885, "canonical": 3.0293, "hash": 0.3269, "fingerprint": 0.169, "signature": 0.6633, "fresh": 0.0794, "leaf_hashes": 1.4348, "hmac": 8.0865, "subjects": 2.0838, "merkle": 1.2447, "mask": 6.3953, "aes": 9.932, "prepare": 48.1794, "archive": 7.3982, "encode": 9.2783, "totalCPU": 81.3765}
+copy/commit ms 78.482 24.252
+copy/commit ms 29.598 24.02
+copy/commit ms 32.61 25.612
+copy/commit ms 27.093 29.598
+copy/commit ms 34.192 24.499
+copy/commit ms 30.753 22.043
+copy/commit ms 30.37 6.594
+copy/commit ms 29.257 23.449
+copy/commit ms 29.096 23.168
+copy/commit ms 29.071 5.542

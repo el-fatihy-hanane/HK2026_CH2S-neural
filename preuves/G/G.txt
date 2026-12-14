@@ -1,0 +1,2 @@
+elapsed seconds 2.5
+G PASS

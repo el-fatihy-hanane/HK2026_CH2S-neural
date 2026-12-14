@@ -1,0 +1,14 @@
+.....                                                                    [100%]
+5 passed in 1.39s
+test_access (__main__.Offline.test_access) ... ok
+test_clean (__main__.Offline.test_clean) ... ok
+test_order (__main__.Offline.test_order) ... ok
+test_proof (__main__.Offline.test_proof) ... ok
+test_structure (__main__.Offline.test_structure) ... ok
+test_vectors (__main__.Offline.test_vectors) ... ok
+test_window (__main__.Offline.test_window) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.725s
+
+OK

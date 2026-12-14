@@ -1,0 +1,10 @@
+services:
+  api:
+    build:
+      network: none
+  storage-init:
+    build:
+      network: none
+networks:
+  application:
+    internal: true

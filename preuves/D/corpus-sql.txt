@@ -1,0 +1,5 @@
+[('clock', 4), ('signature', 4), ('structure', 4), ('replay', 4), ('pow', 4)]
+n1 16 versions 12 rejected ids absent
+n2 32 versions 12 rejected ids absent
+n3 32 versions 12 rejected ids absent
+PASS

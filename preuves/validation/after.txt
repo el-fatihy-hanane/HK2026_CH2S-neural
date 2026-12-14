@@ -1,0 +1,42 @@
+api  up
+cadvisor  up
+minio  up
+minio  up
+minio  up
+node  up
+postgres  up
+probes n2 up
+probes n3 up
+probes grafana up
+probes api up
+probes n1 up
+prometheus  up
+container_cpu_usage_seconds_total 1 ['__name__', 'cpu', 'id', 'instance', 'job'] Counter({'': 1})
+container_memory_working_set_bytes 1 ['__name__', 'id', 'instance', 'job'] Counter({'': 1})
+container_network_receive_bytes_total 16 ['__name__', 'id', 'instance', 'interface', 'job'] Counter({'': 16})
+container_start_time_seconds 1 ['__name__', 'id', 'instance', 'job'] Counter({'': 1})
+hk_db_rows_rejections 1 ['__name__', 'instance', 'job', 'server'] Counter({'': 1})
+values [('', '386')]
+sum(hk_rejections_total) 1 [] Counter({'': 1})
+abs(sum(hk_rejections_total) - hk_db_rows_rejections) 0 [] Counter()
+hk_db_hypertable_bytes 1 ['__name__', 'instance', 'job', 'server'] Counter({'': 1})
+values [('', '132308992')]
+hk_pow_window_events 1 ['__name__', 'instance', 'job'] Counter({'': 1})
+values [('', '1')]
+minio_cluster_usage_object_total 3 ['__name__', 'instance', 'job', 'node', 'server'] Counter({'': 3})
+hk_http_requests_total 16 ['__name__', 'code', 'instance', 'job', 'method', 'route'] Counter({'': 16})
+values [('', '246'), ('', '178'), ('', '91'), ('', '1589'), ('', '1'), ('', '1'), ('', '8'), ('', '1'), ('', '3'), ('', '1'), ('', '2'), ('', '17')]
+hk_rejections_total 7 ['__name__', 'cause', 'instance', 'job'] Counter({'': 7})
+values [('structure', '0'), ('pow', '91'), ('hash', '0'), ('key', '1'), ('signature', '1'), ('clock', '2'), ('replay', '24')]
+hk_logs_received_total 1 ['__name__', 'instance', 'job'] Counter({'': 1})
+values [('', '119647')]
+hk_logs_accepted_total 1 ['__name__', 'instance', 'job'] Counter({'': 1})
+values [('', '74556')]
+hk_pow_validations_total 2 ['__name__', 'instance', 'job', 'result'] Counter({'': 2})
+values [('', '1617'), ('', '91')]
+hk_pow_difficulty 1 ['__name__', 'instance', 'job'] Counter({'': 1})
+values [('', '6')]
+hk_batches_total 2 ['__name__', 'instance', 'job', 'result'] Counter({'': 2})
+values [('', '1589'), ('', '119')]
+cadvisor:8080 service labels 0 SQL rows 0
+postgres-exporter:9187 service labels 0 SQL rows 5

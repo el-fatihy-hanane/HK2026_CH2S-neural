@@ -1,0 +1,7 @@
+services:
+  api:
+    environment:
+      HK_PROFILE: "1"
+  hot:
+    command: ["postgres","-c","track_io_timing=on","-c","track_wal_io_timing=on","-c","shared_preload_libraries=timescaledb,pg_stat_statements"]
+

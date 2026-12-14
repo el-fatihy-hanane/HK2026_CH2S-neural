@@ -1,0 +1,10 @@
+elapsed seconds 4.0
+logs clean 110
+SQL clean fec4ae8c951c25643fab203d3c389cd16eac04a843d06a6dd0b75951b9503561 4d3e794ce22c656defdc146f549a1f19d2714d85a15596faaf74c602af581979
+n2 batches COMPLIANCE 365.0
+n2 manifests COMPLIANCE 365.0
+n2 InvalidRequest
+n3 batches COMPLIANCE 365.0
+n3 manifests COMPLIANCE 365.0
+n3 InvalidRequest
+PASS d63ae96e-487d-4bde-accf-f3cd890297fb

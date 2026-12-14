@@ -1,0 +1,15 @@
+/health 200
+/storage/status 200
+/integrity/status 200
+/metrics 200
+/ingest/batch 202
+/ingest/batch 429
+/forensics/search 200
+/forensics/search 200
+/forensics/search 200
+/integrity/verify 200
+/privacy/erase 200
+/privacy/status 200
+/forensics/search 200
+/audit/access 200
+10 routes PASS

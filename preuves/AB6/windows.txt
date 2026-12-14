@@ -1,0 +1,24 @@
+low1x6 ASGI start span 4.98 <=1s 2 within60s 6
+http [343.49, 591.74, 591.74] all client []
+202 6 [326.68, 564.35, 564.35] {'receive': 10.89, 'parse': 3.82, 'schema': 5.36, 'pow': 0.52, 'queue': 1.82, 'events': 92.45, 'commit': 23.51, 'reject_sql': 0}
+probe status {'healthy'} samples 88 repl lag max 0.186369
+B100x1 ASGI start span 4.433 <=1s 34 within60s 100
+http [753.66, 2316.43, 2535.68] all client []
+202 10 [2014.52, 2533.7, 2533.7] {'receive': 38.52, 'parse': 5.61, 'schema': 15.69, 'pow': 5.52, 'queue': 650.73, 'events': 249.07, 'commit': 46.19, 'reject_sql': 0}
+429 90 [596.82, 857.59, 887.61] {'receive': 32.09, 'parse': 8.41, 'schema': 15.07, 'pow': 0.16, 'queue': 0, 'events': 0, 'commit': 0, 'reject_sql': 455.36}
+probe status {'healthy'} samples 253 repl lag max 0.773202
+official30x60 ASGI start span 78.038 <=1s 20 within60s 1319
+http [1001.68, 1795.53, 2116.61] all client []
+422 1800 [772.56, 1358.43, 1518.74] {'receive': 69.85, 'parse': 12.61, 'schema': 18.87, 'pow': 1.46, 'queue': 0, 'events': 0, 'commit': 0, 'reject_sql': 690.67}
+probe status {'degraded', 'healthy'} samples 5665 repl lag max 158.86459
+fresh30x60 ASGI start span 60.513 <=1s 17 within60s 134
+http [7081.89, 9609.17, 9805.58] all client []
+202 137 [7005.76, 9522.27, 9793.0] {'receive': 53.74, 'parse': 9.36, 'schema': 14.48, 'pow': 0.61, 'queue': 4788.73, 'events': 613.35, 'commit': 100.06, 'reject_sql': 0}
+probe status {'degraded', 'healthy'} samples 1507 repl lag max 37.214993
+{'built': 186, 'skipped_slots': 1663, 'scheduled': 1800} 69.2942382999754 121
+open-B ASGI start span 1.214 <=1s 83 within60s 100
+http [2477.71, 3586.43, 4237.39] all client [2581.99, 3879.21, 4369.36]
+202 10 [1784.47, 2455.11, 2455.11] {'receive': 96.93, 'parse': 10.86, 'schema': 19.21, 'pow': 0.08, 'queue': 478.85, 'events': 392.74, 'commit': 6.3, 'reject_sql': 0}
+429 90 [712.27, 1209.86, 1236.73] {'receive': 123.71, 'parse': 10.81, 'schema': 18.92, 'pow': 2.05, 'queue': 0, 'events': 0, 'commit': 0, 'reject_sql': 651.14}
+probe status {'healthy'} samples 275 repl lag max 0.927829
+open-B client sends 100 5.329002599988598

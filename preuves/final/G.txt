@@ -1,0 +1,3 @@
+Initial external replication check timed out at 5s. Retry below with 60s readiness budget, excluded from replication SLA.
+elapsed seconds 9.109
+G PASS

@@ -1,0 +1,117 @@
+NAME                                    IMAGE                              COMMAND                  SERVICE             CREATED          STATUS                      PORTS
+hk2026-mon-equipe-api-1                 hk2026-neural-hack/api:local       "uvicorn app.main:ap…"   api                 58 seconds ago   Up 42 seconds (healthy)     0.0.0.0:19443->8080/tcp, [::]:19443->8080/tcp
+hk2026-mon-equipe-blackbox-1            hk2026/blackbox-exporter:v0.25.0   "/bin/blackbox_expor…"   blackbox            59 seconds ago   Up 57 seconds               9115/tcp
+hk2026-mon-equipe-cadvisor-1            hk2026/cadvisor:v0.49.1            "/usr/bin/cadvisor -…"   cadvisor            2 hours ago      Up 56 seconds (healthy)     8080/tcp
+hk2026-mon-equipe-cold-n2-1             hk2026/minio:2025-04-22            "/usr/bin/docker-ent…"   cold-n2             50 minutes ago   Up 55 seconds               9000/tcp
+hk2026-mon-equipe-cold-n3-1             hk2026/minio:2025-04-22            "/usr/bin/docker-ent…"   cold-n3             50 minutes ago   Up 54 seconds               9000/tcp
+hk2026-mon-equipe-grafana-1             hk2026/grafana:12.1.0              "/run.sh"                grafana             58 seconds ago   Up 52 seconds               0.0.0.0:19300->3000/tcp, [::]:19300->3000/tcp
+hk2026-mon-equipe-hot-1                 hk2026/timescaledb:2.18.2-pg16     "docker-entrypoint.s…"   hot                 59 seconds ago   Up 54 seconds (healthy)     5432/tcp
+hk2026-mon-equipe-node-exporter-1       hk2026/node-exporter:v1.8.2        "/bin/node_exporter …"   node-exporter       2 hours ago      Up 53 seconds               9100/tcp
+hk2026-mon-equipe-postgres-exporter-1   hk2026/postgres-exporter:v0.15.0   "/bin/postgres_expor…"   postgres-exporter   58 seconds ago   Up 51 seconds               9187/tcp
+hk2026-mon-equipe-prometheus-1          hk2026/prometheus:v3.5.0           "/bin/prometheus --c…"   prometheus          59 seconds ago   Up 55 seconds               9090/tcp
+hk2026-mon-equipe-storage-init-1        hk2026-neural-hack/api:local       "python -m app.init_…"   storage-init        59 seconds ago   Exited (0) 42 seconds ago   
+hk2026-mon-equipe-warm-n1-1             hk2026/minio:2025-04-22            "/usr/bin/docker-ent…"   warm-n1             50 minutes ago   Up 55 seconds               9000/tcp
+{
+    "status":  "healthy",
+    "timestamp":  "2026-12-14T17:37:25.839386Z",
+    "dependencies":  {
+                         "hot":  {
+                                     "status":  "healthy",
+                                     "latency_ms":  2.17
+                                 },
+                         "n1":  {
+                                    "status":  "healthy",
+                                    "latency_ms":  3.61
+                                },
+                         "n2":  {
+                                    "status":  "healthy",
+                                    "latency_ms":  5.06
+                                },
+                         "n3":  {
+                                    "status":  "healthy",
+                                    "latency_ms":  5.05
+                                }
+                     }
+}
+{
+    "timestamp":  "2026-12-14T17:37:25.887672+00:00",
+    "nodes":  {
+                  "n1":  {
+                             "healthy":  true,
+                             "object_count":  16,
+                             "size_bytes":  122908,
+                             "version_count":  16,
+                             "object_lock_mode":  null,
+                             "replication_lag_seconds":  0
+                         },
+                  "n2":  {
+                             "healthy":  true,
+                             "object_count":  32,
+                             "size_bytes":  140968,
+                             "version_count":  32,
+                             "object_lock_mode":  "COMPLIANCE",
+                             "replication_lag_seconds":  0
+                         },
+                  "n3":  {
+                             "healthy":  true,
+                             "object_count":  32,
+                             "size_bytes":  140968,
+                             "version_count":  32,
+                             "object_lock_mode":  "COMPLIANCE",
+                             "replication_lag_seconds":  0
+                         }
+              }
+}
+{
+    "last_verification":  "2026-12-14T17:37:25.583003+00:00",
+    "incidents":  0,
+    "open_incidents":  0
+}
+
+hk_replication_lag_seconds{node="n1"} 0.0
+hk_replication_lag_seconds{node="n2"} 0.0
+hk_replication_lag_seconds{node="n3"} 0.0
+hk_replication_writes_total{node="n1",result="ok"} 4.0
+hk_replication_writes_total{node="n1",result="failed"} 0.0
+hk_replication_writes_total{node="n2",result="ok"} 8.0
+hk_replication_writes_total{node="n2",result="failed"} 0.0
+hk_replication_writes_total{node="n3",result="ok"} 8.0
+hk_replication_writes_total{node="n3",result="failed"} 0.0
+hk_replication_writes_created{node="n1",result="ok"} 1.7972698054736807e+09
+hk_replication_writes_created{node="n1",result="failed"} 1.7972698054736857e+09
+hk_replication_writes_created{node="n2",result="ok"} 1.7972698054736972e+09
+hk_replication_writes_created{node="n2",result="failed"} 1.7972698054737022e+09
+hk_replication_writes_created{node="n3",result="ok"} 1.797269805473713e+09
+hk_replication_writes_created{node="n3",result="failed"} 1.7972698054737172e+09
+hk_replication_pending_objects{node="n1"} 0.0
+hk_replication_pending_objects{node="n2"} 0.0
+hk_replication_pending_objects{node="n3"} 0.0
+ current_database | count | sum | count | count 
+------------------+-------+-----+-------+-------
+ hk2026           |    16 | 196 |     0 |     0
+(1 row)
+
+ fsync 
+-------
+ on
+(1 row)
+
+ synchronous_commit 
+--------------------
+ on
+(1 row)
+
+CONTAINER ID   NAME                                    CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O         PIDS
+edeb77b82a3f   hk2026-mon-equipe-grafana-1             10.07%    102.5MiB / 384MiB   26.69%    196kB / 346kB     3.94MB / 29.7MB   18
+c1c5a563644a   hk2026-mon-equipe-postgres-exporter-1   2.37%     8.234MiB / 64MiB    12.87%    644kB / 317kB     98.3kB / 0B       10
+df24b1075479   hk2026-mon-equipe-api-1                 3.86%     52.37MiB / 1.5GiB   3.41%     2.29MB / 1.36MB   0B / 0B           14
+1f8b0cc486b8   hk2026-mon-equipe-hot-1                 6.80%     45.57MiB / 2GiB     2.23%     770kB / 1.52MB    8.07MB / 1.11MB   14
+cd1b47a9f682   hk2026-mon-equipe-prometheus-1          2.01%     50.44MiB / 512MiB   9.85%     1.22MB / 164kB    21.8MB / 356kB    10
+ea76b4e4b41c   hk2026-mon-equipe-blackbox-1            0.82%     11.62MiB / 32MiB    36.30%    154kB / 167kB     209kB / 0B        13
+f4206bf9d5ab   hk2026-mon-equipe-warm-n1-1             0.48%     214.5MiB / 384MiB   55.86%    170kB / 1.27MB    262kB / 49.2kB    13
+fa706f1d4f0d   hk2026-mon-equipe-cold-n3-1             0.14%     207.7MiB / 384MiB   54.09%    92.6kB / 202kB    307kB / 57.3kB    13
+8387ea465d74   hk2026-mon-equipe-cold-n2-1             0.03%     207.9MiB / 384MiB   54.14%    93.3kB / 201kB    315kB / 57.3kB    13
+2774089efdc4   hk2026-mon-equipe-cadvisor-1            1.01%     25.27MiB / 128MiB   19.74%    9.52kB / 119kB    274kB / 0B        15
+f0ebb8004c18   hk2026-mon-equipe-node-exporter-1       0.00%     6.918MiB / 64MiB    10.81%    8.2kB / 58kB      73.7kB / 0B       5
+
+

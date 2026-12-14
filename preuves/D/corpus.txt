@@ -1,0 +1,10 @@
+1 202
+2 202
+3 202
+Independent Merkle + custody PASS
+4 403
+5 202
+6 409
+7 429
+8 422
+verify auth, malformed JSON, missing approval PASS

@@ -1,0 +1,14 @@
+generator 100 signed valid unique, seconds 9.025235100009013 lots/s 11.080043776355492 bytes 178001.68
+dumps 40 cumulative ms/lot instrumented 9.943
+generate_batch 20 cumulative ms/lot instrumented 207.316
+make_event 10000 cumulative ms/lot instrumented 196.489
+find_pow 20 cumulative ms/lot instrumented 2.473
+_ip 20000 cumulative ms/lot instrumented 127.558
+canonical_json 20 cumulative ms/lot instrumented 6.074
+deterministic_uuid 10020 cumulative ms/lot instrumented 12.043
+{'204': 60} {'p50': 13.91, 'p95': 489.67, 'p99': 516.01, 'max': 516.01}
+target 30 keep False count 60 ports 60 span 1.4411079999990761 lots/s 40.94072061222186
+target 30 keep True count 60 ports 8 span 1.957768499996746 lots/s 30.136351667777912
+{'204': 200} {'p50': 5.13, 'p95': 29.48, 'p99': 39.57, 'max': 42.9}
+target 100 keep False count 200 ports 200 span 1.9844020000018645 lots/s 100.2821000985753
+target 100 keep True count 200 ports 8 span 1.9865392000065185 lots/s 100.17421251961552

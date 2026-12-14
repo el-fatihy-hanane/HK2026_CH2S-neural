@@ -1,0 +1,13 @@
+200 Counter({202: 200})
+200 Counter({202: 200})
+200 Counter({202: 200})
+200 Counter({202: 200})
+200 Counter({202: 200})
+200 Counter({202: 200})
+102 Counter({202: 102})
+elapsed seconds 60.297
+N1 2000
+complete 1 verified
+detected,restored seconds 0.208211 0.23604
+damage 1 verified
+scale PASS
