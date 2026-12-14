@@ -57,7 +57,7 @@ def run(rate,seconds,workers):
     logs=compose('logs','--no-log-prefix','--tail',str(n*3+50),'api')
     spans=[json.loads(x[8:]) for x in logs.splitlines() if x.startswith('PROFILE ') and '"code": 202' in x]
     spans=spans[-len(ok):] if ok else []
-    phases={k:round(statistics.mean(x.get(k,0) for x in spans),3) for k in sorted(set().union(*spans)) if not k.endswith('.cpu') and k!='code'} if spans else {}
+    phases={k:round(statistics.mean(x.get(k,0) for x in spans),3) for k in sorted(set().union(*spans)) if not k.endswith('.cpu') and k not in ('code','body_complete_s')} if spans else {}
     resources={}
     for t,name,cpu,mem,disk,net in samples:
         if start<=t<=stop+1:

@@ -1,0 +1,26 @@
+2026-12-14 19:50:53.187202+00|571041150|12009|10891|47730.157|89692.363
+59488|3|6629.425|20869.101
+events|0|0|0|7
+custody|678|72537|0|8
+rejections|588|0|0|2
+spool|678|0|677|1
+deliveries|2034|36|2031|3
+batch_directory|678|0|0|1
+_hyper_1_1_chunk|280215|0|0|7
+key|1|0
+signature|1|0
+replay|11|11
+clock|2|0
+pow|573|0
+||1
+Activity|WalWriterMain|1
+Activity|LogicalLauncherMain|1
+Client|ClientRead|8
+Activity|BgWriterMain|1
+Activity|CheckpointerMain|1
+Activity|AutoVacuumMain|1
+Extension|Extension|2
+0
+677|280214|677|280214|0
+on
+on

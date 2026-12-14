@@ -1,4 +1,4 @@
-from .timing import mark, timed, reset_clock, begin, finish
+from .timing import mark, begin, finish, trace
 import asyncio
 from pydantic_core import from_json
 import time
@@ -26,7 +26,7 @@ def update(m,n=0):
 
 def parse(raw):
     try:
-        b = from_json(raw,allow_inf_nan=False)
+        b = from_json(raw,allow_inf_nan=False,cache_strings='keys')
         return b if isinstance(b,dict) else {}
     except (ValueError,RecursionError,UnicodeError):
         return {}
@@ -49,6 +49,8 @@ async def ingest(request:Request):
             raw.extend(chunk)
         mark('receive')
         start = time.perf_counter()
+        if (profile := trace.get()):
+            profile[2]['body_complete_s'] = start
         at = datetime.now(timezone.utc)
         b = parse(raw)
         del raw

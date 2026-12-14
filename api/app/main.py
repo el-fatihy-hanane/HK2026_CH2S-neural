@@ -93,6 +93,7 @@ DENIAL_REASONS = ("role", "case", "reason", "approval", "export")
 
 def _init_label_sets() -> None:
     """Crée chaque série à 0 pour que Grafana affiche les panneaux dès le démarrage."""
+    metrics.http_requests.labels("/ingest/batch", "POST", "500")
     for result in ("accepted", "rejected"):
         metrics.batches.labels(result=result)
         metrics.pow_validations.labels(result=result)
@@ -179,7 +180,7 @@ async def lifespan(app: FastAPI):
         settings.approval_a,settings.approval_b,settings.master_key,settings.hmac_key,
         settings.jury_token,settings.minio_password,settings.generator_key_fingerprint)):
         raise RuntimeError("Configuration HK incomplète")
-    app.state.gate = asyncio.Semaphore(40)
+    app.state.gate = asyncio.Semaphore(80)
     app.state.validation = asyncio.Semaphore(2)
     app.state.large_gate = asyncio.Semaphore(2)
     app.state.refusals = asyncio.Queue(maxsize=32)

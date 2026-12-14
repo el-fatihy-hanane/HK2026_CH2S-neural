@@ -1,7 +1,7 @@
 """Run in the isolated API only. Benchmark table is logged and contains synthetic protected rows."""
 from app.main import Settings
 from app import timing,hklib
-from app.ledger import prepare
+from app.ledger import prepare, EVENT_TYPES
 from app.routes import parse
 from app.pipeline import BatchCache,validate
 from types import SimpleNamespace
@@ -35,7 +35,10 @@ def run(packet):
         for i in range(10):
             t=time.monotonic()
             with c.cursor() as cur:
-                with cur.copy('copy diag6.protected from stdin') as cp:cp.write(job.block)
+                with cur.copy('copy diag6.protected from stdin (format binary)') as cp:
+                    cp.set_types(EVENT_TYPES)
+                    for row in job.hot_rows:
+                        cp.write_row(row)
             t1=time.monotonic()
             c.commit()
             print('copy/commit ms',round(1000*(t1-t),3),round(1000*(time.monotonic()-t1),3))

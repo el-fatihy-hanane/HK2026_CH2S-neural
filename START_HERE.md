@@ -157,3 +157,7 @@ Après pack, depuis la racine, comparer les deux valeurs suivantes. En cas de di
 Get-FileHash ../version-suivante/HK2026_neural-hack.zip -Algorithm SHA256
 Get-Content ../version-suivante/HK2026_neural-hack.sha256
 ~~~
+
+## Lecture des derniers essais
+
+Les commandes précédentes et les ports sont inchangés. Dans le laboratoire, benchmark Short reproduit les paliers de preuves/profile-final8.json. Le débit mesuré inclut la fin des écritures durables. Pour benchmark B, comparer sent_in_window, codes, elapsed et probes. Les horodatages body_complete_s des lignes PROFILE du laboratoire indiquent la fin de réception avant parsing. Pour le dernier essai, voir preuves/pass8/B.json. La commande benchmark A lance la campagne longue, encore hors cible sur cette machine.

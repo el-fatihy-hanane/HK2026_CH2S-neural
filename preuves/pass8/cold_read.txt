@@ -1,0 +1,1 @@
+875ba6a3-28f6-4207-a80b-d8f62634a1d3 HOT empty shadow, real spool absent, individual N1 N2 N3 reads before/after erase, SHA Merkle audit custody PASS, rollback

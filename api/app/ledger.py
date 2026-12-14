@@ -1,5 +1,6 @@
 from .timing import mark, timed, reset_clock, begin, finish
 import os
+from uuid import UUID
 from datetime import datetime, timezone
 from psycopg.types.json import Jsonb
 from . import hklib as hk
@@ -81,33 +82,33 @@ def prepare(job,keys,cache):
     root = hk.merkle_root(leaves)
     mark('merkle')
     hot, index, archive = [], [], []
-    received_iso = received.isoformat()
+    batch_uuid = UUID(batch)
     for i,(e,s,leaf) in enumerate(zip(logs,subjects,leaves)):
         item,kinds = clean(e,s,keys[s],batch,secret,cache)
         counts.extend(kinds)
         archive.append(item)
         src,dst = item['src_ip_pseudo'],item['dst_ip_pseudo']
-        # All COPY columns are constrained identifiers, ISO dates, enums, generated
-        # hashes or fixed markers. Never pass free-form text to this encoder.
         idx,hexleaf = str(i),leaf.hex()
         index.append((batch,idx,e['log_id'],src,dst,hexleaf))
-        hot.append((received_iso,e['log_id'],batch,timestamp(e['timestamp']).isoformat(),e['source_type'],
-                    item['source_node'],src,dst,s,item['actor_pseudo'],item['action'],str(e['status']),
-                    e['event_type'],item['content'].replace('[SECRET:', '[REDACTED:'),idx,hexleaf))
+        hot.append((received,UUID(e['log_id']),batch_uuid,timestamp(e['timestamp']),e['source_type'],
+                    item['source_node'],src,dst,s,item['actor_pseudo'],item['action'],e['status'],
+                    e['event_type'],item['content'].replace('[SECRET:', '[REDACTED:'),i,hexleaf))
     mark('prepare')
     body = hk.canonical_json(dict(batch_id=batch,logs=archive))
     mark('archive')
     from .directory import encode
-    block = ''.join('\t'.join(row)+'\n' for row in hot)
-    if block.count('\n')!=len(hot) or block.count('\t')!=len(hot)*15 or '\\' in block or '\r' in block:
-        raise ValueError('invalid COPY field')
     job.redactions = counts
     job.body = body
-    job.block = block.encode()
+    job.hot_rows = hot
     job.directory = encode(index)
     job.fields = (batch,b['payload_hash'],root,b['created_at'],b['source_module'],b['pow_nonce'],b['pow_difficulty'])
     job.proof = (hk.sha256_hex(body),[x.hex() for x in leaves],hk.sha256_hex(b['pow_challenge'].encode()))
     mark('encode')
+
+
+# Column order follows the official events hypertable. Integer widths matter in binary COPY.
+EVENT_TYPES = ('timestamptz','uuid','uuid','timestamptz', *('text',)*7,
+               'int4','text','text','int4','text')
 
 
 CUSTODY_SQL = """INSERT INTO custody(batch_id,payload_hash,merkle_root,created_at,source_module,pow_nonce,pow_difficulty,

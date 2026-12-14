@@ -4,7 +4,7 @@ import logging
 from types import SimpleNamespace
 from . import hklib as hk
 from .timing import mark, trace
-from .ledger import prepare,keys_for,CUSTODY_SQL
+from .ledger import prepare,keys_for,CUSTODY_SQL,EVENT_TYPES
 from .pipeline import BatchCache,master
 
 
@@ -55,9 +55,11 @@ async def persist(state,group):
             await asyncio.sleep(0)
         record(group,'after_prepare')
         async with c.cursor() as cur:
-            async with cur.copy('COPY events FROM STDIN') as cp:
+            async with cur.copy('COPY events FROM STDIN (FORMAT BINARY)') as cp:
+                cp.set_types(EVENT_TYPES)
                 for job in pending:
-                    await cp.write(job.block)
+                    for row in job.hot_rows:
+                        await cp.write_row(row)
             record(group,'events')
             # Group writes with no dependency on the head before serializing the chain.
             async with c.pipeline():
@@ -91,7 +93,7 @@ async def persist(state,group):
 async def writer(state):
     while True:
         group = [await state.inbox.get()]
-        while len(group)<4 and not state.inbox.empty():
+        while len(group)<6 and not state.inbox.empty():
             group.append(state.inbox.get_nowait())
         failed = True
         try:

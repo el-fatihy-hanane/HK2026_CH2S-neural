@@ -1,6 +1,6 @@
 {
   "validator": "HK2026-PUBLIC-VALIDATOR/1.0.0",
-  "generated_at": "2026-12-14T19:15:46.108093+00:00",
+  "generated_at": "2026-12-14T19:57:55.610224+00:00",
   "mode": "submission",
   "target": "HK2026_neural-hack",
   "result": "PASS",
@@ -33,7 +33,7 @@
     {
       "name": "compose_five_unique_roles",
       "status": "PASS",
-      "detail": "{\"cold-n3\": [\"cold-n3\"], \"warm-n1\": [\"warm-n1\"], \"gateway\": [\"api\"], \"hot\": [\"hot\"], \"cold-n2\": [\"cold-n2\"]}"
+      "detail": "{\"gateway\": [\"api\"], \"cold-n2\": [\"cold-n2\"], \"warm-n1\": [\"warm-n1\"], \"cold-n3\": [\"cold-n3\"], \"hot\": [\"hot\"]}"
     },
     {
       "name": "compose_published_ports",

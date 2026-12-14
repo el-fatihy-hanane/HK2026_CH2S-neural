@@ -43,6 +43,20 @@ scrape_configs:
     scrape_interval: 5s
     static_configs:
       - targets: ["postgres-exporter:9187"]
+    # D8 compares a label-free sum to this single database gauge.
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: hk_db_rows_rejections
+        target_label: instance
+        replacement: ""
+      - source_labels: [__name__]
+        regex: hk_db_rows_rejections
+        target_label: job
+        replacement: ""
+      - source_labels: [__name__]
+        regex: hk_db_rows_rejections
+        target_label: server
+        replacement: ""
 
   # sondes vues de l'extérieur : le service répond-il, et en combien de temps ?
   - job_name: probes

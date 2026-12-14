@@ -1,6 +1,6 @@
 # Neural_Hack · preuves cumulées
 
-38 points vérifiés sur 45. Chemins des justificatifs relatifs à preuves/. Les contrôles externes de conditionnement sont conservés avec le ZIP.
+38 points vérifiés sur 45. Derniers essais dans pass8/ avec les scripts existants. Les observations antérieures sont cumulatives. Chemins des justificatifs relatifs à preuves/. Les contrôles externes de conditionnement sont conservés avec le ZIP.
 
 ## Partie 1 — Démarrer le socle
 
@@ -38,7 +38,7 @@
 - [x] les 6 métriques de la partie, `hk_rejections_total{cause}` et `hk_pow_window_events` bougent dans Grafana
   PASS — validation/grafana5.txt, variation des huit familles via la source Grafana. 394 échantillons par série.
 - [ ] tableaux de bord A, B et D : aucune case « pas de mesure » dans la lecture simple
-  FAIL — validation/live-panels.txt, séries par service manquantes et D8 vide.
+  FAIL — pass8/panels.txt, A7 et D8 sont alimentés mais les séries par service manquent.
 
 ## Partie 3 — Nettoyer, ranger, prouver
 
@@ -47,7 +47,7 @@
 - [x] aucun secret des lots de test ne se retrouve en clair, nulle part
   PASS — G/Worm.txt et check_local, lot secret_leak et marqueurs absents sur les données inspectées.
 - [ ] chaque lot accepté a 1 ligne `custody`, ses lignes `events` et un objet dans N1, N2 et N3 en moins de 5 s
-  FAIL — final/lag5.txt, N3 atteint 42,880 s selon les horodatages S3 à la seconde. Garantie stricte non établie.
+  FAIL — pass8/lag5.txt, N2 atteint 9,528 s selon les horodatages S3 à la seconde. Garantie stricte non établie.
 - [x] racine Merkle et `current_hash` recalculés à la main identiques aux nôtres
   PASS — D/corpus.txt, recalcul indépendant de Merkle et custody.
 - [x] après 100 lots envoyés en parallèle, la chaîne n'a aucune branche
@@ -57,7 +57,7 @@
 - [x] `/storage/status` répond selon le schéma ; zones 3 et 4 de Grafana alimentées
   PASS — validation/storage.json conforme à storage-status.schema.json, validation/live-panels.txt pour les zones.
 - [x] tableau de bord G : « secrets suspects restés en clair » reste à 0
-  PASS historique — G4 à zéro dans validation/panels.txt et live-panels.txt. G4 vide au dernier relevé, voir final/panels.txt.
+  PASS historique — G4 à zéro dans validation/panels.txt et live-panels.txt. G4 à zéro au dernier relevé pass8/panels.txt.
 
 ## Partie 4 — Détecter et réparer
 
@@ -72,7 +72,7 @@
 - [x] âge de la dernière vérification sous 15 s
   PASS — C7 à 0,962 s pendant F et War Room 21 à 2,008 s au relevé suivant. Mesures ponctuelles.
 - [ ] tableaux de bord C et F : toutes les cases de la lecture simple alimentées pendant ces essais
-  FAIL — F8 vide pendant la coupure. La cible revient après la reprise.
+  FAIL — F8 vide pendant la coupure dans pass8/replica_test.txt. La cible revient après la reprise.
 
 ## Partie 5 — Enquêter sans surveiller
 
@@ -96,13 +96,13 @@
 ## Partie 6 — Tenir la charge et remettre
 
 - [ ] 60 s à 15 000 événements/s : zéro `500`, zéro lot légitime perdu, p99 ≤ 50 ms
-  FAIL — profil profile-final.json, p99 serveur 14 201 ms. La campagne complète de la version actuelle reste non exécutée.
+  FAIL — profil profile-final8.json, p99 serveur 3 400 ms. La campagne complète de la version actuelle reste non exécutée.
 - [x] pic au-delà de 20 000 événements/s : lots légitimes acceptés, PoW invalides refusés en `429`, `/health` en moins d'1 s
-  PASS — final/pic.jsonl, 22 500 observés, dix 202, 90 refus et santé au plus 578 ms sur le dernier pic.
+  PASS — pass8/B.json, 100 corps complets en 989 ms, dix 202, 90 refus et santé au plus 78 ms.
 - [x] les 14 métriques obligatoires et les 15 de tableau de bord exposées ; les 5 zones de la War Room avec des données réelles
   PASS — validation/metrics.json et live-panels.txt, 29 familles et 22 requêtes War Room.
 - [ ] la Synthèse et les 6 tableaux de bord des épreuves alimentés pendant nos essais (aucune case « pas de mesure »)
-  FAIL — 37 cibles vides au dernier relevé final/panels.txt, voir GUIDE_GRAFANA.md.
+  FAIL — 13 cibles vides au dernier relevé pass8/panels.txt, voir GUIDE_GRAFANA.md.
 - [ ] `validate.py --base-url` et `preflight-submission.py --stage final` : PASS
   FAIL — Le contrôle final relève les preuves non validées.
 - [x] archive décompressée dans un dossier neuf : démarre réseau coupé, `healthy` en moins de 5 min

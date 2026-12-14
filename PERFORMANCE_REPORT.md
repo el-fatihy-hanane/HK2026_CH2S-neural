@@ -1,3 +1,32 @@
+# Mesures après passage au COPY binaire
+
+Référence Git 90f1a47, laboratoire 29443 sous Docker Desktop. Le client profile_local utilise des lots mixtes signés du kit, 12 threads, deux secondes de créneaux puis attend les réponses. Comparer preuves/profile-ref8.json et preuves/profile-final8.json. À la cible haute, le temps nécessaire pour persister 60 lots passe de 37,953 à 9,438 s, la p99 de 21 154 à 3 400 ms. La référence plus ancienne remise7 mesurait 36 s et 14 201 ms. Ces campagnes courtes ne certifient pas le débit soutenu.
+
+| Consigne év/s | Lots 202 | Durée s | Persistés/s | Serveur p50 / p95 / p99 ms |
+|---:|---:|---:|---:|---|
+| 1000 | 4 | 2.000 | 1000.0 | 82.33 / 102.91 / 102.91 |
+| 3000 | 12 | 2.000 | 3000.0 | 93.2 / 111.67 / 111.67 |
+| 5000 | 20 | 2.891 | 3459.0 | 765.11 / 1116.04 / 1177.22 |
+| 10000 | 40 | 7.844 | 2549.7 | 2014.19 / 2864.21 / 2865.25 |
+| 15000 | 60 | 9.438 | 3178.6 | 1372.46 / 2836.26 / 3400.03 |
+
+Tous les lots des cinq paliers ont été confirmés. A reste en échec dès le premier palier sur la latence. La campagne longue n’a donc pas été relancée. Un arrêt complet du laboratoire a interrompu un essai initial, conservé dans profile-bin8.json avec une déconnexion. Après redémarrage, profile-candidate8.json donne 2 844 év/s et p99 de 2 292 ms à la dernière consigne. La version retenue améliore le débit et le pic B avec une p99 A moins favorable que cette variante intermédiaire.
+
+## Écritures et réplication
+
+Le pilote psycopg binaire déjà fourni encode les 16 colonnes HOT avec UUID, dates et entiers typés. Les groupes opportunistes passent de quatre à six lots, sans attente ajoutée. Un seul écrivain conserve le verrou de garde et confirme après commit. Les validations restent bornées à deux. La file des petites requêtes admet 80 corps. Les lectures JSON ne mettent en cache que les noms de champs. Aucun nouveau processus API ni nouvelle dépendance.
+
+Six livraisons par destination peuvent progresser ensemble. Les mises à jour de versions, retraits des tâches et nettoyage du spool sont envoyés en pipeline dans une transaction par groupe. La vérification traite seize objets à la fois avec un intervalle visé plafonné à neuf secondes et conserve les notifications. Un cycle long reste possible. Les 60 derniers gros lots et leurs manifestes ont été relus par version. Maxima N1, N2 et N3 de 8,544, 9,528 et 8,651 s avec précision S3 à la seconde. Voir preuves/pass8/lag5.txt.
+
+En moyenne au dernier palier, file 2 232 → 315 ms, COPY 1 263 → 150 ms, commit 222 → 72 ms. WAL global 51,94 → 43,23 Mo, WALWrite 17 885 → 260 ms, WALSync 10 205 → 522 ms. Aucun checkpoint demandé sur ces deux paliers. Les écarts d’activité disque et le redémarrage empêchent d’attribuer la totalité du gain au code. Le volume de données est natif Docker. Windows disposait de 988 504 Kio libres et de 3 241 Mio de fichier d’échange utilisés. Une comparaison Linux indépendante n’était pas disponible. Les index du socle et la durabilité sont inchangés.
+
+## Pic local B
+
+Le générateur conserve la clé DEV par processus, tire les types selon les poids du kit, génère des adresses sans reparcourir les sous-réseaux et réutilise l’état SHA-256 du préfixe PoW. Il signe le tableau canonique de 500 événements. Sur le dernier pic, deux processus ont préparé 100 lots en 1,094 s, démarrage compris. Ce préremplissage permet un pic, sans prouver 50 000 événements/s de génération continue. Les connexions persistantes ont envoyé les 100 lots en une seconde. Le serveur a vu les 100 corps complets en 988,959 ms entre le premier et le dernier. Les horodatages monotones précèdent le parsing. La fenêtre PoW échantillonnée après parsing a culminé à 44 500, puis est revenue à zéro. La difficulté a suivi 6 → 8 → 6. Santé maximale 78 ms, dix 202 et 90 refus 429. Une seule confirmation 202 pendant la première seconde, fin des réponses à 1,700 s. Les offsets et les sondes sont dans preuves/pass8/B.json.
+
+
+## Mesures précédentes conservées pour comparaison
+
 # Mesures finales sur Docker Desktop
 
 Les 5 paliers utilisent le même client à 12 threads, le générateur DEV, 500 événements par lot et deux secondes de créneaux. Le temps comprend la vidange HTTP. Tous les lots de ces paliers ont reçu 202. Le débit vient du delta de custody, distinct de la consigne. Les valeurs sent du fichier historique de profil incluent aussi la vidange. Elles ne mesurent pas la cadence réseau instantanée.

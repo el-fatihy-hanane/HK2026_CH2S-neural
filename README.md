@@ -23,7 +23,7 @@ L’API et Swagger sont accessibles sur 19443, Grafana sur 19300. Ne pas exposer
 
 FastAPI valide les lots signés. PostgreSQL et TimescaleDB conservent les événements minimisés, la chaîne et les tâches durables. MinIO reçoit les trois copies chiffrées. Prometheus et Grafana suivent le traitement.
 
-À la consigne de 15 000 événements/s, 30 000 événements ont été persistés en 36 s, p99 serveur de 14,2 s. Le pic B a produit dix acceptations et 90 refus attendus. La réplication en moins de cinq secondes et certains panneaux restent ouverts. Voir PERFORMANCE_REPORT.md et PREUVES.md.
+Au palier court de 60 lots de 500, les 30 000 événements ont été persistés en 9,438 s, soit 3 179 événements/s. La p99 serveur de 3,4 s dépasse la cible de 50 ms. Le pic local B a reçu 100 corps HTTP complets en 0,989 s, avec dix acceptations et 90 refus attendus. Le délai maximal de réplication de 9,528 s dépasse les cinq secondes demandées. Voir PERFORMANCE_REPORT.md et PREUVES.md.
 
 Depuis cette racine après le build, lancer les tests puis arrêter sans supprimer les volumes.
 
@@ -43,6 +43,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/stop.ps1
 Les scripts de démonstration ciblent une pile dédiée. Les tests de panne, de corruption et d’effacement ne doivent jamais viser des données réelles. Les fichiers de mesure de la cinquième passe se trouvent sous preuves/. Les rapports historiques restent hors du rendu.
 
 ## Logiciels, licences et assistance
+
+OpenAI Codex a assisté l’équipe pour l’analyse, les modifications du code, les commandes, les tests et la rédaction. L’équipe reste responsable du rendu. Socle, contrats, hklib, vecteurs et générateur DEV fournis par l’organisation.
 
 
 Python sous PSF-2.0, FastAPI et Pydantic sous MIT, Uvicorn sous BSD-3-Clause, psycopg sous LGPL-3.0, cryptography sous Apache-2.0 ou BSD, client MinIO et prometheus-client sous Apache-2.0. Images TimescaleDB sous licences Apache-2.0 et Timescale, MinIO et Grafana sous AGPL-3.0 avec exceptions des composants, Prometheus et exporteurs sous Apache-2.0. Détails dans les métadonnées des roues et la liste de licences du kit. pytest sous MIT est un outil de développement externe. Aucune dépendance de production téléchargée.

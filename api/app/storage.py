@@ -67,7 +67,7 @@ async def backlog(state,node):
 
 READY = """WITH pending AS MATERIALIZED (
     SELECT batch_id FROM deliveries WHERE node=%s AND eligible_at<=statement_timestamp()
-    ORDER BY eligible_at,batch_id LIMIT 5)
+    ORDER BY eligible_at,batch_id LIMIT 6)
     SELECT original_id,body,object_sha,leaves,merkle_root,payload_hash
     FROM pending JOIN spool USING(batch_id) JOIN custody USING(batch_id)"""
 RETRY = """UPDATE deliveries SET eligible_at=clock_timestamp()+interval '5 seconds'
@@ -100,13 +100,15 @@ async def replicate(state,node):
                 else:
                     good.append((Jsonb({node:info}),job[0]))
             async with state.db.connection() as c, c.cursor() as cur:
-                if failed:
-                    await cur.executemany(RETRY,failed)
-                if good:
-                    ids = [x[1] for x in good]
-                    await cur.executemany('UPDATE custody SET storage=storage || %s WHERE batch_id=%s',good)
-                    await c.execute('DELETE FROM deliveries WHERE batch_id=ANY(%s::uuid[]) AND node=%s',(ids,node))
-                    await c.execute('DELETE FROM spool s WHERE batch_id=ANY(%s::uuid[]) AND NOT EXISTS (SELECT FROM deliveries d WHERE d.batch_id=s.batch_id)',(ids,))
+                # Separate statements keep the fresh snapshot after waiting on custody locks.
+                async with c.pipeline():
+                    if failed:
+                        await cur.executemany(RETRY,failed)
+                    if good:
+                        ids = [x[1] for x in good]
+                        await cur.executemany('UPDATE custody SET storage=storage || %s WHERE batch_id=%s',good)
+                        await c.execute('DELETE FROM deliveries WHERE batch_id=ANY(%s::uuid[]) AND node=%s',(ids,node))
+                        await c.execute('DELETE FROM spool s WHERE batch_id=ANY(%s::uuid[]) AND NOT EXISTS (SELECT FROM deliveries d WHERE d.batch_id=s.batch_id)',(ids,))
             state.m.replication_writes.labels(node,'failed').inc(len(failed))
             state.m.replication_writes.labels(node,'ok').inc(len(good)*(1 if node=='n1' else 2))
             if all(isinstance(x,Exception) for x in results):
@@ -175,9 +177,9 @@ async def verify(state):
             jobs = await rows(c,"""SELECT original_id,storage,object_sha FROM custody
                 WHERE storage ? 'n1' ORDER BY last_verified_at NULLS FIRST LIMIT 400""")
         count = 0
-        for i in range(0,len(jobs),8):
+        for i in range(0,len(jobs),16):
             async with state.slice_lock:
-                results = await asyncio.gather(*(inspect_object(state,j) for j in jobs[i:i+8]))
+                results = await asyncio.gather(*(inspect_object(state,j) for j in jobs[i:i+16]))
                 count += sum(bool(r) for r in results)
                 good = [r for r in results if isinstance(r,str)]
                 if good:
@@ -203,7 +205,7 @@ async def monitor(state):
             await verify(state)
         except Exception as exc:
             logging.warning('verify %s',type(exc).__name__)
-        await asyncio.sleep(max(.1,min(5,state.settings.integrity_interval_s)-time.monotonic()+start))
+        await asyncio.sleep(max(.1,min(9,state.settings.integrity_interval_s)-time.monotonic()+start))
 
 
 async def chains(state):

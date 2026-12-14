@@ -1,3 +1,22 @@
+# Qualification locale après optimisation
+
+Référence 90f1a47. Les liens de cette section sont relatifs à preuves/pass8/. Les mesures de cette section remplacent les résultats historiques pour la décision de remise.
+
+| Épreuve | Mesure | Verdict local |
+|---|---|---|
+| A | 30 000 événements persistés en 9,438 s, 60 réponses 202, p99 de 3 400 ms dans ../profile-final8.json | FAIL sur palier, campagne longue non relancée |
+| B | 100 corps reçus en 989 ms, dix 202, 90 réponses 429, difficulté 6 → 8 → 6 et santé ≤ 78 ms dans B.json | PASS sur pic de 1 s |
+| C | 0,205 s pour détecter et 0,231 s pour restaurer dans replica_test.txt | PASS |
+| D | Rejeux et chaîne unique dans D.txt | PASS |
+| F | Neuf acceptations pendant la panne et reprise en 9,453 s dans replica_test.txt | PASS |
+| G | Masquage, double approbation, effacement, audit et recherche à froid simulée dans G.txt, cold_read.txt et fresh_keys.txt | PASS |
+
+Les quatre recherches ont pris de 31 à 78 ms et la vérification manuelle 4,875 s. Les 791 lots du laboratoire étaient répliqués sur trois nœuds en fin d’essai. Les 581 identifiants de refus distincts des lots acceptés contrôlés par refusals.py étaient absents des archives au relevé. Les maxima de réplication restent supérieurs à cinq secondes. La surveillance périodique ne garantit pas la relecture de chaque objet sous dix secondes à toute charge.
+
+Les 29 métriques API ont des séries. 13 requêtes du relevé panels.txt n’ont pas de valeur. Le compteur HTTP 500 de la route d’ingestion est initialisé à zéro puis incrémenté par le middleware. Prometheus retire les trois labels de collecte uniquement sur la jauge de refus de la base unique pour rendre la soustraction D8 compatible. La différence de 498 est réelle, la base contient les refus des exécutions précédentes et le compteur API repart à zéro. F8 reste vide pendant la panne puis revient après reprise. Sur Docker Desktop, cAdvisor échoue à lire le chemin layerdb des conteneurs overlayfs. Les tableaux du jury sont inchangés.
+
+## Résultats historiques de remise7
+
 # Qualification locale de Neural_Hack
 
 Les résultats de cette section remplacent les mesures antérieures pour la décision de remise. Voir preuves/final et PERFORMANCE_REPORT.md. Les seuils de charge et la matrice complète ne sont pas atteints.

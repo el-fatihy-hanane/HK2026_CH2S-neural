@@ -1,0 +1,15 @@
+/health 200 0.078
+/storage/status 200 0.704
+/integrity/status 200 0.015
+/metrics 200
+/ingest/batch 202 0.015
+/ingest/batch 429 0.016
+/forensics/search 200 0.078
+/forensics/search 200 0.047
+/forensics/search 200 0.031
+/integrity/verify 200 4.875
+/privacy/erase 200 0.032
+/privacy/status 200 0.015
+/forensics/search 200 0.078
+/audit/access 200 0.016
+10 routes PASS
