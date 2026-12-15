@@ -1,0 +1,13 @@
+numpy==2.4.3
+pandas==3.0.1
+pyarrow==23.0.1
+scikit-learn==1.8.0
+joblib==1.5.3
+# Hors modèle • interface PostgreSQL et démonstration Phase 1 sur Linux x86_64
+--find-links ./wheels
+psycopg==3.2.9 ; sys_platform == "linux" and platform_machine == "x86_64"
+psycopg-binary==3.2.9 ; sys_platform == "linux" and platform_machine == "x86_64"
+typing-extensions==4.16.0 ; sys_platform == "linux" and platform_machine == "x86_64"
+cryptography==45.0.4 ; sys_platform == "linux" and platform_machine == "x86_64"
+cffi==2.1.1 ; sys_platform == "linux" and platform_machine == "x86_64"
+pycparser==3.12 ; sys_platform == "linux" and platform_machine == "x86_64"

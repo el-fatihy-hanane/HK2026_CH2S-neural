@@ -1,0 +1,1318 @@
+{
+  "periode_validation": "2026-03-19 au 2026-03-22",
+  "evenements": 1186408,
+  "predictions_manquantes": 0,
+  "predictions_en_double": 0,
+  "etiquettes_non_reconnues_ecartees": 2218,
+  "map_familles_connues": 0.8894774111670668,
+  "ap_par_famille": {
+    "brute_force": 0.9373861781117122,
+    "credential_stuffing": 0.8730824494456814,
+    "web_scan": 0.9219932435689131,
+    "sqli": 0.8406152951540994,
+    "ddos": 0.8921229662895448,
+    "exfiltration": 0.7882133323660231,
+    "lateral_movement": 0.9729284132334932
+  },
+  "rappel_campagnes_budget": 1.0,
+  "rappel_campagnes_par_famille": {
+    "brute_force": 1.0,
+    "credential_stuffing": 1.0,
+    "web_scan": 1.0,
+    "sqli": 1.0,
+    "ddos": 1.0,
+    "exfiltration": 1.0,
+    "lateral_movement": 1.0
+  },
+  "f1_macro": 0.9698631572301096,
+  "f1_familles": {
+    "brute_force": 0.9925330269959793,
+    "credential_stuffing": 0.9726336931960834,
+    "web_scan": 0.9770503794459175,
+    "sqli": 0.9427105600684053,
+    "ddos": 0.9644889878742885,
+    "exfiltration": 0.9683794466403162,
+    "lateral_movement": 0.9712460063897763
+  },
+  "protocole": "Apprentissage du 2 au 18 mars 2026. Mesure KIT/valider.py sur les quatre jours suivants. Validation de développement avec bruit résiduel. Aucune métrique supervisée sur le test public.",
+  "baseline": {
+    "periode_validation": "2026-03-19 au 2026-03-22",
+    "evenements": 1186408,
+    "predictions_manquantes": 0,
+    "predictions_en_double": 0,
+    "etiquettes_non_reconnues_ecartees": 2218,
+    "map_familles_connues": 0.41501652188423244,
+    "ap_par_famille": {
+      "brute_force": 0.8170982795253513,
+      "credential_stuffing": 0.1782245596942056,
+      "web_scan": 0.9009142953317865,
+      "sqli": 0.7364041264720967,
+      "ddos": 0.18335287375958184,
+      "exfiltration": 0.08543695000030503,
+      "lateral_movement": 0.0036845684062999447
+    },
+    "rappel_campagnes_budget": 0.3225806451612903,
+    "rappel_campagnes_par_famille": {
+      "brute_force": 0.0,
+      "credential_stuffing": 0.0,
+      "web_scan": 1.0,
+      "sqli": 0.5714285714285714,
+      "ddos": 0.0,
+      "exfiltration": 0.0,
+      "lateral_movement": 0.0
+    },
+    "f1_macro": 0.5872280835112439,
+    "f1_familles": {
+      "brute_force": 0.9495872641509434,
+      "credential_stuffing": 0.24,
+      "web_scan": 0.9643683479870431,
+      "sqli": 0.8796975761618857,
+      "ddos": 0.33289165222709205,
+      "exfiltration": 0.6756756756756757,
+      "lateral_movement": 0.06837606837606838
+    }
+  },
+  "ressources_baseline": {
+    "temps_train_s_affiche": 147,
+    "pic_observe_mio_minimum": 4184.8046875,
+    "prediction": {
+      "code": 0,
+      "seconds": 30.731,
+      "rss_mib": 1346.61
+    }
+  },
+  "part_suspects_validation": 0.01988177946637546,
+  "analyse_budget": {
+    "legitimes": 1164555,
+    "faux_positifs": 2028,
+    "repartition_fp": {
+      "unknown": 1594,
+      "ddos": 212,
+      "web_scan": 93,
+      "brute_force": 52,
+      "sqli": 38,
+      "credential_stuffing": 30,
+      "lateral_movement": 8,
+      "exfiltration": 1
+    },
+    "legitimes_budget": 80,
+    "fp_budget": {
+      "unknown": 54,
+      "lateral_movement": 8,
+      "ddos": 8,
+      "brute_force": 6,
+      "sqli": 3,
+      "web_scan": 1
+    },
+    "cas": {
+      "event_id": "e397e8b084f2b701a",
+      "timestamp": "2026-03-19T04:07:28.435000Z",
+      "family": "unknown",
+      "score": 0.8801894871299443,
+      "priority": 1.4481136922779667,
+      "facteurs": [
+        {
+          "variable": "comptes_ip",
+          "valeur": 159.0,
+          "habituel": "0 à 2",
+          "impact": 0.4215219572307358,
+          "reference": "médiane",
+          "phrase": "comptes distincts depuis cette IP = 159 (habituel 0 à 2). Écart au score de référence (médiane) de +0.422."
+        },
+        {
+          "variable": "part_agent_route",
+          "valeur": 0.666667,
+          "habituel": "0.0241 à 0.4074",
+          "impact": 0.0724510466531334,
+          "reference": "médiane",
+          "phrase": "part de cet agent sur la route en 5 min = 0.666667 (habituel 0.0241 à 0.4074). Écart au score de référence (médiane) de +0.0725."
+        },
+        {
+          "variable": "web_refus",
+          "valeur": 1.0,
+          "habituel": "0 à 0",
+          "impact": 0.06314051377714247,
+          "reference": "médiane",
+          "phrase": "refus web depuis cette IP = 1 (habituel 0 à 0). Écart au score de référence (médiane) de +0.0631."
+        }
+      ],
+      "action_proposee": "escalader_incident",
+      "pourquoi": "comptes distincts depuis cette IP = 159 (habituel 0 à 2). Écart au score de référence (médiane) de +0.422. Comparer avec une activité légitime récente et demander une seconde lecture."
+    },
+    "campagnes_par_jour": {
+      "2026-03-19": 5,
+      "2026-03-20": 10,
+      "2026-03-21": 13,
+      "2026-03-22": 10
+    },
+    "campagnes": 31,
+    "vues": 31
+  },
+  "variables": [
+    "ssh",
+    "base",
+    "interne",
+    "code_http",
+    "refus_http",
+    "connexion",
+    "recherche",
+    "methode_post",
+    "octets",
+    "duree_ms",
+    "longueur",
+    "caracteres_speciaux",
+    "echec_ssh",
+    "mot_de_passe",
+    "utilisateur_invalide",
+    "lignes_lues",
+    "erreur_db",
+    "lecture",
+    "automatisation",
+    "navigateur",
+    "nuit",
+    "activite_ip_jour",
+    "activite_ip_5min",
+    "activite_ip_heure",
+    "comptes_ip",
+    "hotes_ip",
+    "sources_compte",
+    "ssh_echecs",
+    "ssh_comptes",
+    "ssh_serveurs",
+    "ssh_total",
+    "echecs_compte",
+    "echecs_serveur_heure",
+    "web_routes",
+    "web_introuvables",
+    "web_refus",
+    "web_connexions",
+    "web_agents",
+    "web_volume",
+    "trafic_route_5min",
+    "sources_route_5min",
+    "refus_route_5min",
+    "frequence_route",
+    "repetitions_ip_route",
+    "part_404",
+    "db_volume",
+    "db_maximum",
+    "db_requetes",
+    "db_gabarits",
+    "lignes_compte_heure",
+    "octets_compte_heure",
+    "volume_compte_jour",
+    "lecture_sensible",
+    "ssh_succes_ip",
+    "ssh_password_ip",
+    "ssh_hotes_compte",
+    "ssh_hotes_heure",
+    "ssh_ecarts_methodes",
+    "anonyme",
+    "anonymes_route_5min",
+    "erreurs_route_5min",
+    "erreurs_route_minute",
+    "agents_identiques_route_5min",
+    "part_agent_route",
+    "pic_route",
+    "route_sensible",
+    "lectures_ip",
+    "lectures_compte",
+    "lectures_compte_heure",
+    "lectures_ip_5min",
+    "octets_sensibles_ip",
+    "fichiers_statiques_ip",
+    "recherches_ip",
+    "parametres_max_ip",
+    "tentatives_compte",
+    "comptes_ip_5min",
+    "routes_ip_5min",
+    "amont_lectures_ip",
+    "amont_parametres_max_ip",
+    "amont_web_connexions",
+    "amont_anonyme",
+    "amont_erreurs_route_5min",
+    "amont_pic_route",
+    "amont_activite_ip_jour",
+    "amont_activite_ip_5min",
+    "amont_octets_compte_heure",
+    "amont_web_routes"
+  ],
+  "modele_sha256": "4dab87836dad3f5240716075489dbdb60c1cf3ba33a04937a61ec002af96e2a3",
+  "qualite_train": {
+    "lignes_lues": 7030455,
+    "evenements_uniques": 6859095,
+    "doublons_supprimes": 171360,
+    "horodatages_irrecuperables": 20510,
+    "ip_invalides": 22769,
+    "octets_invalides": 59805,
+    "dates_locales": 907914,
+    "ip_reformatees": 539722,
+    "source_normalisee": 411760,
+    "dates_epoch_ms": 1427708,
+    "octets_avec_unite": 531414,
+    "durees_db_converties": 1412794,
+    "routes_normalisees": 510657,
+    "agents_absents": 40291,
+    "durees_negatives": 26846,
+    "lignes_db_negatives": 4328,
+    "hors_ordre": 3404311,
+    "familles_corrigees": 41157,
+    "campagnes_absentes": 3032,
+    "contradictions": 3614,
+    "par_collecteur": {
+      "ancien-vector": {
+        "horodatages_irrecuperables": 6697,
+        "ip_invalides": 4682,
+        "octets_invalides": 15733,
+        "dates_locales": 0,
+        "ip_reformatees": 57481,
+        "source_normalisee": 87802,
+        "dates_epoch_ms": 0,
+        "octets_avec_unite": 512,
+        "durees_db_converties": 1404,
+        "routes_normalisees": 133081,
+        "agents_absents": 7120,
+        "durees_negatives": 5741,
+        "lignes_db_negatives": 1,
+        "hors_ordre": 721465,
+        "lignes": 1455622
+      },
+      "legacy-syslog": {
+        "horodatages_irrecuperables": 1880,
+        "ip_invalides": 3174,
+        "octets_invalides": 10256,
+        "dates_locales": 907914,
+        "ip_reformatees": 346045,
+        "source_normalisee": 54490,
+        "dates_epoch_ms": 1587,
+        "octets_avec_unite": 530445,
+        "durees_db_converties": 0,
+        "routes_normalisees": 84972,
+        "agents_absents": 5961,
+        "durees_negatives": 3558,
+        "lignes_db_negatives": 0,
+        "hors_ordre": 453963,
+        "lignes": 911381
+      },
+      "pg-audit": {
+        "horodatages_irrecuperables": 2899,
+        "ip_invalides": 4764,
+        "octets_invalides": 32,
+        "dates_locales": 0,
+        "ip_reformatees": 14483,
+        "source_normalisee": 84935,
+        "dates_epoch_ms": 1418518,
+        "octets_avec_unite": 457,
+        "durees_db_converties": 1411390,
+        "routes_normalisees": 391,
+        "agents_absents": 4360,
+        "durees_negatives": 5632,
+        "lignes_db_negatives": 4327,
+        "hors_ordre": 704955,
+        "lignes": 1421417
+      },
+      "vector-ssh": {
+        "horodatages_irrecuperables": 108,
+        "ip_invalides": 130,
+        "octets_invalides": 0,
+        "dates_locales": 0,
+        "ip_reformatees": 1373,
+        "source_normalisee": 2127,
+        "dates_epoch_ms": 86,
+        "octets_avec_unite": 0,
+        "durees_db_converties": 0,
+        "routes_normalisees": 0,
+        "agents_absents": 0,
+        "durees_negatives": 0,
+        "lignes_db_negatives": 0,
+        "hors_ordre": 17483,
+        "lignes": 35173
+      },
+      "vector-web": {
+        "horodatages_irrecuperables": 8926,
+        "ip_invalides": 10019,
+        "octets_invalides": 33784,
+        "dates_locales": 0,
+        "ip_reformatees": 120340,
+        "source_normalisee": 182406,
+        "dates_epoch_ms": 7517,
+        "octets_avec_unite": 0,
+        "durees_db_converties": 0,
+        "routes_normalisees": 292213,
+        "agents_absents": 22850,
+        "durees_negatives": 11915,
+        "lignes_db_negatives": 0,
+        "hors_ordre": 1506445,
+        "lignes": 3035502
+      }
+    }
+  },
+  "qualite_publique": {
+    "lignes_lues": 1515633,
+    "evenements_uniques": 1478772,
+    "doublons_supprimes": 36861,
+    "par_collecteur": {
+      "legacy-syslog": {
+        "horodatages_irrecuperables": 610,
+        "ip_invalides": 654,
+        "octets_invalides": 2073,
+        "dates_locales": 195158,
+        "ip_reformatees": 75409,
+        "source_normalisee": 11707,
+        "dates_epoch_ms": 517,
+        "octets_avec_unite": 113935,
+        "durees_db_converties": 0,
+        "routes_normalisees": 17902,
+        "agents_absents": 1465,
+        "durees_negatives": 746,
+        "lignes_db_negatives": 0,
+        "hors_ordre": 97844,
+        "lignes": 196285
+      },
+      "pg-audit": {
+        "horodatages_irrecuperables": 987,
+        "ip_invalides": 1047,
+        "octets_invalides": 0,
+        "dates_locales": 0,
+        "ip_reformatees": 3058,
+        "source_normalisee": 18789,
+        "dates_epoch_ms": 312123,
+        "octets_avec_unite": 0,
+        "durees_db_converties": 311801,
+        "routes_normalisees": 0,
+        "agents_absents": 0,
+        "durees_negatives": 1309,
+        "lignes_db_negatives": 976,
+        "hors_ordre": 155341,
+        "lignes": 313110
+      },
+      "vector-ssh": {
+        "horodatages_irrecuperables": 43,
+        "ip_invalides": 40,
+        "octets_invalides": 0,
+        "dates_locales": 0,
+        "ip_reformatees": 510,
+        "source_normalisee": 811,
+        "dates_epoch_ms": 32,
+        "octets_avec_unite": 0,
+        "durees_db_converties": 0,
+        "routes_normalisees": 0,
+        "agents_absents": 0,
+        "durees_negatives": 0,
+        "lignes_db_negatives": 0,
+        "hors_ordre": 6348,
+        "lignes": 13055
+      },
+      "vector-web": {
+        "horodatages_irrecuperables": 2818,
+        "ip_invalides": 3122,
+        "octets_invalides": 10609,
+        "dates_locales": 0,
+        "ip_reformatees": 37677,
+        "source_normalisee": 57105,
+        "dates_epoch_ms": 2384,
+        "octets_avec_unite": 0,
+        "durees_db_converties": 0,
+        "routes_normalisees": 90038,
+        "agents_absents": 7142,
+        "durees_negatives": 3810,
+        "lignes_db_negatives": 0,
+        "hors_ordre": 474346,
+        "lignes": 956322
+      }
+    },
+    "horodatages_irrecuperables": 4458,
+    "ip_invalides": 4863,
+    "octets_invalides": 12682,
+    "dates_locales": 195158,
+    "ip_reformatees": 116654,
+    "source_normalisee": 88412,
+    "dates_epoch_ms": 315056,
+    "octets_avec_unite": 113935,
+    "durees_db_converties": 311801,
+    "routes_normalisees": 107940,
+    "agents_absents": 8607,
+    "durees_negatives": 5865,
+    "lignes_db_negatives": 976,
+    "hors_ordre": 733879,
+    "decision": "exploiter",
+    "motif": "Défaut le plus fréquent parmi dates, IP et octets sur événements uniques : 0.86%. Réserve dès 1 %, quarantaine dès 5 %.",
+    "jours": {
+      "2026-03-23": {
+        "total": 360471,
+        "suspects": 7780,
+        "inconnus": 711,
+        "budget": 250,
+        "duree_mediane_ms": 29.9
+      },
+      "2026-03-24": {
+        "total": 378592,
+        "suspects": 18229,
+        "inconnus": 1869,
+        "budget": 250,
+        "duree_mediane_ms": 30.6
+      },
+      "2026-03-25": {
+        "total": 365788,
+        "suspects": 11148,
+        "inconnus": 629,
+        "budget": 250,
+        "duree_mediane_ms": 30.6
+      },
+      "2026-03-26": {
+        "total": 369463,
+        "suspects": 8773,
+        "inconnus": 580,
+        "budget": 250,
+        "duree_mediane_ms": 30.1
+      },
+      "sans_date": {
+        "total": 4458,
+        "suspects": 55,
+        "inconnus": 3,
+        "budget": 0,
+        "duree_mediane_ms": 29.4
+      }
+    }
+  },
+  "audit_public": {
+    "qualite": {
+      "lignes_lues": 1515633,
+      "doublons_supprimes": 36861,
+      "evenements_uniques": 1478772,
+      "ip_invalides": 4863,
+      "octets_invalides": 12682,
+      "horodatages_irrecuperables": 4458
+    },
+    "controle_facteurs": [
+      [
+        "lateral_movement",
+        [
+          [
+            "ssh_hotes_compte",
+            27.0,
+            0.00874824
+          ],
+          [
+            "ssh_serveurs",
+            23.0,
+            0.00303785
+          ],
+          [
+            "ssh_echecs",
+            5.0,
+            1.03e-06
+          ]
+        ]
+      ],
+      [
+        "credential_stuffing",
+        [
+          [
+            "web_refus",
+            66.0,
+            0.03845695
+          ],
+          [
+            "web_agents",
+            17.0,
+            0.02759705
+          ],
+          [
+            "web_routes",
+            4.0,
+            0.0160221
+          ]
+        ]
+      ],
+      [
+        "brute_force",
+        [
+          [
+            "echecs_compte",
+            11.0,
+            0.21851672
+          ],
+          [
+            "echec_ssh",
+            1.0,
+            0.16433073
+          ],
+          [
+            "interne",
+            0.0,
+            0.14111541
+          ]
+        ]
+      ],
+      [
+        "unknown",
+        [
+          [
+            "duree_ms",
+            23300.0,
+            0.17542191
+          ],
+          [
+            "lignes_lues",
+            3993.0,
+            0.1312449
+          ],
+          [
+            "lignes_compte_heure",
+            48588.0,
+            0.05638359
+          ]
+        ]
+      ],
+      [
+        "credential_stuffing",
+        [
+          [
+            "refus_http",
+            1.0,
+            0.04091176
+          ],
+          [
+            "web_refus",
+            69.0,
+            0.03867902
+          ],
+          [
+            "web_agents",
+            18.0,
+            0.02682299
+          ]
+        ]
+      ],
+      [
+        "sqli",
+        [
+          [
+            "amont_parametres_max_ip",
+            44.900002,
+            0.16027061
+          ],
+          [
+            "amont_anonyme",
+            1.0,
+            0.06223483
+          ],
+          [
+            "amont_activite_ip_jour",
+            471.0,
+            0.04029869
+          ]
+        ]
+      ],
+      [
+        "credential_stuffing",
+        [
+          [
+            "refus_http",
+            1.0,
+            0.05204407
+          ],
+          [
+            "web_refus",
+            69.0,
+            0.03411859
+          ],
+          [
+            "web_agents",
+            16.0,
+            0.02765319
+          ]
+        ]
+      ],
+      [
+        "sqli",
+        [
+          [
+            "amont_parametres_max_ip",
+            44.900002,
+            0.16653462
+          ],
+          [
+            "amont_anonyme",
+            1.0,
+            0.0622488
+          ],
+          [
+            "amont_activite_ip_jour",
+            471.0,
+            0.04557992
+          ]
+        ]
+      ],
+      [
+        "credential_stuffing",
+        [
+          [
+            "web_refus",
+            61.0,
+            0.03645493
+          ],
+          [
+            "web_agents",
+            18.0,
+            0.02815996
+          ],
+          [
+            "web_routes",
+            4.0,
+            0.02168558
+          ]
+        ]
+      ],
+      [
+        "credential_stuffing",
+        [
+          [
+            "amont_web_connexions",
+            65.0,
+            0.5743878
+          ],
+          [
+            "amont_activite_ip_jour",
+            73.0,
+            0.41926676
+          ],
+          [
+            "amont_octets_compte_heure",
+            15613.0,
+            0.23118455
+          ]
+        ]
+      ]
+    ],
+    "effets_non_positifs": 0,
+    "alertes_par_famille": {
+      "lateral_movement": 49,
+      "sqli": 64,
+      "exfiltration": 44,
+      "brute_force": 263,
+      "credential_stuffing": 353,
+      "web_scan": 49,
+      "ddos": 122,
+      "unknown": 56
+    }
+  },
+  "seuils_decision": {
+    "ap": 0.85,
+    "derive": 0.02,
+    "prediction_s": 900,
+    "train_s": 2700,
+    "memoire_mio": 8192,
+    "repro": 0.02,
+    "defaut_reserve": 0.01,
+    "defaut_quarantaine": 0.05,
+    "plancher_map": 0.3,
+    "ecart_splits": 0.05,
+    "budget": 250
+  },
+  "temps_train_s": 293.354,
+  "temps_predict_s": 78.26,
+  "memoire_max_mo": 1973.27,
+  "methode_ressources": "Windows Python 3.12, 4 threads OpenMP. Durée murale, maximum RSS en Mio échantillonné environ toutes les 350 ms, processus enfants inclus. Pas de quota matériel imposé.",
+  "ressources": {
+    "trainFinal": {
+      "code": 0,
+      "seconds": 293.354,
+      "rss_mib": 1326.14
+    },
+    "predictFinal": {
+      "code": 0,
+      "seconds": 78.26,
+      "rss_mib": 1973.27
+    },
+    "unjour": {
+      "code": 0,
+      "seconds": 24.319,
+      "rss_mib": 966.19
+    },
+    "runAtrain": {
+      "code": 0,
+      "seconds": 303.879,
+      "rss_mib": 1278.34
+    },
+    "runBtrain": {
+      "code": 0,
+      "seconds": 311.708,
+      "rss_mib": 1285.9
+    },
+    "testApred": {
+      "code": 0,
+      "seconds": 61.738,
+      "rss_mib": 1686.68
+    },
+    "testBpred": {
+      "code": 0,
+      "seconds": 52.668,
+      "rss_mib": 1781.46
+    }
+  },
+  "profil_un_jour_s": {
+    "lecture": 0.22396620002109557,
+    "nettoyage_avec_lecture": 4.160356900014449,
+    "agregats_transform": 1.28724930001772,
+    "variables_avec_agregats": 4.237714599992614,
+    "anomalies_y_compris_explications": 0.2193425000004936,
+    "prediction_avec_anomalies": 2.7299086000130046,
+    "priorites": 2.873385300015798,
+    "explications": 0.2926649000146426,
+    "ecriture_csv": 1.5758773999696132
+  },
+  "ajustement_et_serialisation_s": 137.385,
+  "reproductibilite_ecart_map": 0.0,
+  "validation_repetition_B": {
+    "periode_validation": "2026-03-19 au 2026-03-22",
+    "evenements": 1186408,
+    "predictions_manquantes": 0,
+    "predictions_en_double": 0,
+    "etiquettes_non_reconnues_ecartees": 2218,
+    "map_familles_connues": 0.8894774111670668,
+    "ap_par_famille": {
+      "brute_force": 0.9373861781117122,
+      "credential_stuffing": 0.8730824494456814,
+      "web_scan": 0.9219932435689131,
+      "sqli": 0.8406152951540994,
+      "ddos": 0.8921229662895448,
+      "exfiltration": 0.7882133323660231,
+      "lateral_movement": 0.9729284132334932
+    },
+    "rappel_campagnes_budget": 1.0,
+    "rappel_campagnes_par_famille": {
+      "brute_force": 1.0,
+      "credential_stuffing": 1.0,
+      "web_scan": 1.0,
+      "sqli": 1.0,
+      "ddos": 1.0,
+      "exfiltration": 1.0,
+      "lateral_movement": 1.0
+    },
+    "f1_macro": 0.9698631572301096,
+    "f1_familles": {
+      "brute_force": 0.9925330269959793,
+      "credential_stuffing": 0.9726336931960834,
+      "web_scan": 0.9770503794459175,
+      "sqli": 0.9427105600684053,
+      "ddos": 0.9644889878742885,
+      "exfiltration": 0.9683794466403162,
+      "lateral_movement": 0.9712460063897763
+    }
+  },
+  "ecart_temporel_aleatoire": {
+    "temporel": 0.9909840867659131,
+    "aleatoire": 0.9944066203784069
+  },
+  "comparaison_decoupages": "Paramètres complets. Sous-échantillon identique. Les deux tests ont le même effectif. Les prévalences diffèrent du lot officiel.",
+  "fenetres": {
+    "02–10 puis 11–14 mars": {
+      "ap": {
+        "brute_force": 0.7065210841085404,
+        "credential_stuffing": 0.892622114818605,
+        "web_scan": 0.8461726041245519,
+        "sqli": 0.7974888971870109,
+        "ddos": 0.8011895552198923,
+        "exfiltration": 0.9244523342625893,
+        "lateral_movement": 1.0
+      },
+      "map": 0.8526352271030272,
+      "f1": {
+        "brute_force": 0.9820071971211516,
+        "credential_stuffing": 0.9722835910825467,
+        "web_scan": 0.9704451038575668,
+        "sqli": 0.9323196736510291,
+        "ddos": 0.5445141156413442,
+        "exfiltration": 0.947069943289225,
+        "lateral_movement": 0.9397590361445783
+      },
+      "faux_positifs": 39762,
+      "legitimes": 1404675,
+      "campagnes": 27,
+      "vues": 27,
+      "rappel": 1.0,
+      "budget_benign": 210,
+      "total_unknown": 24668,
+      "taux_suspects": 0.045106337835498805
+    },
+    "02–14 puis 15–18 mars": {
+      "ap": {
+        "brute_force": 0.686779520290462,
+        "credential_stuffing": 0.9050774109339323,
+        "web_scan": 0.8363218589848548,
+        "sqli": 0.8826724927426838,
+        "ddos": 0.7637794683587225,
+        "exfiltration": 0.9450414167700036,
+        "lateral_movement": 0.9469422860581167
+      },
+      "map": 0.8523734934483965,
+      "f1": {
+        "brute_force": 0.986077772443591,
+        "credential_stuffing": 0.9753774996599102,
+        "web_scan": 0.9732683503175307,
+        "sqli": 0.924883164253961,
+        "ddos": 0.9056068133427964,
+        "exfiltration": 0.9488617617947872,
+        "lateral_movement": 0.9752380952380952
+      },
+      "faux_positifs": 2099,
+      "legitimes": 1276873,
+      "campagnes": 40,
+      "vues": 39,
+      "rappel": 0.975,
+      "budget_benign": 73,
+      "total_unknown": 1724,
+      "taux_suspects": 0.020614756140088675
+    },
+    "02–18 puis 19–22 mars": {
+      "ap": {
+        "brute_force": 0.9373007317943304,
+        "credential_stuffing": 0.8749886243332611,
+        "web_scan": 0.9241795366370475,
+        "sqli": 0.8409354052790639,
+        "ddos": 0.8928244953640823,
+        "exfiltration": 0.7883112432874478,
+        "lateral_movement": 0.9793562937079023
+      },
+      "map": 0.891128047200448,
+      "f1": {
+        "brute_force": 0.9865829289180702,
+        "credential_stuffing": 0.9671478347436535,
+        "web_scan": 0.9731251134919193,
+        "sqli": 0.9311655405405406,
+        "ddos": 0.9569325153374233,
+        "exfiltration": 0.9441233140655106,
+        "lateral_movement": 0.9652996845425867
+      },
+      "faux_positifs": 2027,
+      "legitimes": 1164555,
+      "campagnes": 31,
+      "vues": 31,
+      "rappel": 1.0,
+      "budget_benign": 79,
+      "total_unknown": 1600,
+      "taux_suspects": 0.019902812154538096
+    }
+  },
+  "notes_fenetres": "Diagnostic par fichier de collecte. Les dates perdues restent dans le contexte du fichier. Métriques secondaires distinctes du protocole principal qui concatène, isole les dates perdues et écarte les étiquettes inconnues.",
+  "historique": {
+    "hybride_initial": {
+      "map": 0.662052720179834,
+      "ap": {
+        "brute_force": 0.978760838346327,
+        "credential_stuffing": 0.8599207564038321,
+        "web_scan": 0.9026281728983208,
+        "sqli": 0.793132863132105,
+        "ddos": 0.698668951992661,
+        "exfiltration": 0.23836509417169477,
+        "lateral_movement": 0.16289236431389761
+      },
+      "rappel": 0.967741935483871,
+      "budget_benign": 247
+    },
+    "correlation": {
+      "map": 0.7387779455010977,
+      "ap": {
+        "brute_force": 0.8953723648947899,
+        "credential_stuffing": 0.9082343203769457,
+        "web_scan": 0.9418818879763963,
+        "sqli": 0.8377905504157697,
+        "ddos": 0.9060366412404033,
+        "exfiltration": 0.48010619178622527,
+        "lateral_movement": 0.2020236618171533
+      },
+      "rappel": 0.967741935483871,
+      "budget_benign": 184
+    },
+    "avant_corroboration_ssh": {
+      "periode_validation": "2026-03-19 au 2026-03-22",
+      "evenements": 1186408,
+      "predictions_manquantes": 0,
+      "predictions_en_double": 0,
+      "etiquettes_non_reconnues_ecartees": 2218,
+      "map_familles_connues": 0.8723670393258728,
+      "ap_par_famille": {
+        "brute_force": 0.9373861781117122,
+        "credential_stuffing": 0.8730824494456814,
+        "web_scan": 0.9219932435689131,
+        "sqli": 0.8406152951540994,
+        "ddos": 0.8921229662895448,
+        "exfiltration": 0.7882133323660231,
+        "lateral_movement": 0.8531558103451349
+      },
+      "rappel_campagnes_budget": 0.967741935483871,
+      "rappel_campagnes_par_famille": {
+        "brute_force": 1.0,
+        "credential_stuffing": 1.0,
+        "web_scan": 1.0,
+        "sqli": 1.0,
+        "ddos": 1.0,
+        "exfiltration": 1.0,
+        "lateral_movement": 0.8571428571428571
+      },
+      "f1_macro": 0.9629818596139877,
+      "f1_familles": {
+        "brute_force": 0.9925330269959793,
+        "credential_stuffing": 0.9726336931960834,
+        "web_scan": 0.9770503794459175,
+        "sqli": 0.9427105600684053,
+        "ddos": 0.9644889878742885,
+        "exfiltration": 0.9683794466403162,
+        "lateral_movement": 0.9230769230769231
+      }
+    },
+    "legitimes_budget_avant": 120
+  },
+  "familles_retirees": {
+    "web_scan": {
+      "ap": {
+        "brute_force": 0.9438415661111342,
+        "credential_stuffing": 0.8674672350766491,
+        "web_scan": 0.764315362664748,
+        "sqli": 0.8720740265147147,
+        "ddos": 0.9221724612871538,
+        "exfiltration": 0.8208093767067292,
+        "lateral_movement": 0.9818783049370521
+      },
+      "map": 0.881794047614026,
+      "f1": {
+        "brute_force": 0.9855652422466772,
+        "credential_stuffing": 0.964312453206888,
+        "web_scan": 0.0,
+        "sqli": 0.9315589353612167,
+        "ddos": 0.9615717286543927,
+        "exfiltration": 0.9441233140655106,
+        "lateral_movement": 0.9652996845425867
+      },
+      "faux_positifs": 1996,
+      "legitimes": 1164555,
+      "campagnes": 6,
+      "vues": 5,
+      "rappel": 0.8333333333333334,
+      "budget_benign": 53,
+      "total_unknown": 7052,
+      "taux_suspects": 0.019737074571816535,
+      "score_median": 0.8004476029999901,
+      "retiree": "web_scan",
+      "evenements": 5501,
+      "inconnus": 5300,
+      "rappel_unknown": 0.9634611888747501,
+      "budget_retiree": 23
+    },
+    "sqli": {
+      "ap": {
+        "brute_force": 0.929944610642461,
+        "credential_stuffing": 0.826983781266959,
+        "web_scan": 0.9413283545827099,
+        "sqli": 0.21656015692885294,
+        "ddos": 0.9060489425716066,
+        "exfiltration": 0.8879566663927881,
+        "lateral_movement": 0.978618594412836
+      },
+      "map": 0.8124915866854592,
+      "f1": {
+        "brute_force": 0.9864421292992721,
+        "credential_stuffing": 0.9648115797354629,
+        "web_scan": 0.9728453364817001,
+        "sqli": 0.0,
+        "ddos": 0.964561815820397,
+        "exfiltration": 0.8099173553719008,
+        "lateral_movement": 0.95625
+      },
+      "faux_positifs": 2081,
+      "legitimes": 1164555,
+      "campagnes": 8,
+      "vues": 7,
+      "rappel": 0.875,
+      "budget_benign": 86,
+      "total_unknown": 2395,
+      "taux_suspects": 0.01858953110566318,
+      "score_median": 0.35758750759531965,
+      "retiree": "sqli",
+      "evenements": 2435,
+      "inconnus": 770,
+      "rappel_unknown": 0.3162217659137577,
+      "budget_retiree": 29
+    }
+  },
+  "notes_retrait": "45 itérations et 20 arbres. Exclusion avant ajustement. Rappel des campagnes selon toute famille prédite. Nombre de la famille retirée classé unknown mesuré sur tous ses événements.",
+  "robustesse": {
+    "original": {
+      "ap": {
+        "brute_force": 0.9376700639346444,
+        "credential_stuffing": 0.8752247665994791,
+        "web_scan": 0.9243186931141163,
+        "sqli": 0.8431093164700408,
+        "ddos": 0.8934717304069132,
+        "exfiltration": 0.794290095576305,
+        "lateral_movement": 0.980042578665971
+      },
+      "map": 0.8925896063953529,
+      "f1": {
+        "brute_force": 0.992336077206926,
+        "credential_stuffing": 0.97303982191442,
+        "web_scan": 0.9777697451653714,
+        "sqli": 0.9416423509795748,
+        "ddos": 0.9639332277324235,
+        "exfiltration": 0.9699248120300752,
+        "lateral_movement": 0.975
+      },
+      "faux_positifs": 2031,
+      "legitimes": 1165843
+    },
+    "volume_reduit": {
+      "ap": {
+        "brute_force": 0.9479741037226027,
+        "credential_stuffing": 0.881733943419752,
+        "web_scan": 0.9144369900055377,
+        "sqli": 0.8147842570315449,
+        "ddos": 0.8990817684261931,
+        "exfiltration": 0.76304351118872,
+        "lateral_movement": 0.9830819156226449
+      },
+      "map": 0.8863052127738564,
+      "f1": {
+        "brute_force": 0.992336077206926,
+        "credential_stuffing": 0.9735475896168109,
+        "web_scan": 0.9777697451653714,
+        "sqli": 0.9320429202608879,
+        "ddos": 0.9674657534246576,
+        "exfiltration": 0.9699248120300752,
+        "lateral_movement": 0.975
+      },
+      "faux_positifs": 2027,
+      "legitimes": 1165843
+    },
+    "agent_standard": {
+      "ap": {
+        "brute_force": 0.9467877290089236,
+        "credential_stuffing": 0.7516851342388187,
+        "web_scan": 0.927194352383634,
+        "sqli": 0.8632310196709716,
+        "ddos": 0.9082607956334563,
+        "exfiltration": 0.8097417161293896,
+        "lateral_movement": 0.9816885379776656
+      },
+      "map": 0.8840841835775513,
+      "f1": {
+        "brute_force": 0.992336077206926,
+        "credential_stuffing": 0.97303982191442,
+        "web_scan": 0.9777697451653714,
+        "sqli": 0.9412010008340284,
+        "ddos": 0.9654247210195743,
+        "exfiltration": 0.9699248120300752,
+        "lateral_movement": 0.975
+      },
+      "faux_positifs": 2013,
+      "legitimes": 1165843
+    },
+    "dispersion_temporelle": {
+      "ap": {
+        "brute_force": 0.9400620168644208,
+        "credential_stuffing": 0.8714087057262954,
+        "web_scan": 0.9291003306263543,
+        "sqli": 0.754333755216933,
+        "ddos": 0.8265715926002848,
+        "exfiltration": 0.6927955546748295,
+        "lateral_movement": 0.9776195058562802
+      },
+      "map": 0.8559844945093426,
+      "f1": {
+        "brute_force": 0.992336077206926,
+        "credential_stuffing": 0.9696969696969697,
+        "web_scan": 0.9743310657596372,
+        "sqli": 0.8530612244897959,
+        "ddos": 0.8654247003647734,
+        "exfiltration": 0.8389830508474576,
+        "lateral_movement": 0.975
+      },
+      "faux_positifs": 2018,
+      "legitimes": 1165843
+    },
+    "ip_manquantes": {
+      "ap": {
+        "brute_force": 0.88700479484239,
+        "credential_stuffing": 0.792623239243548,
+        "web_scan": 0.8857442544908766,
+        "sqli": 0.6782125653636482,
+        "ddos": 0.8974293228391536,
+        "exfiltration": 0.4943854455827601,
+        "lateral_movement": 0.7173346185694663
+      },
+      "map": 0.7646763201331205,
+      "f1": {
+        "brute_force": 0.9830072825931744,
+        "credential_stuffing": 0.9475019021049962,
+        "web_scan": 0.9561686813693827,
+        "sqli": 0.867528991971454,
+        "ddos": 0.9570745292728704,
+        "exfiltration": 0.904,
+        "lateral_movement": 0.9102990033222591
+      },
+      "faux_positifs": 2025,
+      "legitimes": 1165843
+    }
+  },
+  "robustesse_precedente": {
+    "original": {
+      "ap": {
+        "brute_force": 0.8954048484887758,
+        "credential_stuffing": 0.9081016863225169,
+        "web_scan": 0.9418620216545495,
+        "sqli": 0.8403479527448113,
+        "ddos": 0.906507860594483,
+        "exfiltration": 0.49103089688111096,
+        "lateral_movement": 0.20184498371417398
+      },
+      "map": 0.7407286072000602,
+      "f1": {
+        "brute_force": 0.992336077206926,
+        "credential_stuffing": 0.97303982191442,
+        "web_scan": 0.9777697451653714,
+        "sqli": 0.9416423509795748,
+        "ddos": 0.9639332277324235,
+        "exfiltration": 0.9699248120300752,
+        "lateral_movement": 0.9245901639344263
+      },
+      "faux_positifs": 2031,
+      "legitimes": 1165843
+    },
+    "volume_reduit": {
+      "ap": {
+        "brute_force": 0.9166590575003539,
+        "credential_stuffing": 0.9176071687364215,
+        "web_scan": 0.9320166531424333,
+        "sqli": 0.8068144931553693,
+        "ddos": 0.9133806844121215,
+        "exfiltration": 0.28320126899155085,
+        "lateral_movement": 0.20232568378667717
+      },
+      "map": 0.710286429960704,
+      "f1": {
+        "brute_force": 0.992336077206926,
+        "credential_stuffing": 0.9735475896168109,
+        "web_scan": 0.9777697451653714,
+        "sqli": 0.9320429202608879,
+        "ddos": 0.9674657534246576,
+        "exfiltration": 0.9699248120300752,
+        "lateral_movement": 0.9245901639344263
+      },
+      "faux_positifs": 2027,
+      "legitimes": 1165843
+    },
+    "agent_standard": {
+      "ap": {
+        "brute_force": 0.9174865213327431,
+        "credential_stuffing": 0.7661165100314201,
+        "web_scan": 0.9467579332726129,
+        "sqli": 0.8672480394913269,
+        "ddos": 0.9216182019690945,
+        "exfiltration": 0.3801418690564979,
+        "lateral_movement": 0.2439229036305226
+      },
+      "map": 0.7204702826834597,
+      "f1": {
+        "brute_force": 0.992336077206926,
+        "credential_stuffing": 0.97303982191442,
+        "web_scan": 0.9777697451653714,
+        "sqli": 0.9412010008340284,
+        "ddos": 0.9654247210195743,
+        "exfiltration": 0.9699248120300752,
+        "lateral_movement": 0.9245901639344263
+      },
+      "faux_positifs": 2013,
+      "legitimes": 1165843
+    }
+  },
+  "notes_robustesse": "Simulation sur les 4 fichiers, cibles d’apprentissage harmonisées. Comparer chaque scénario à original dans le même bloc.",
+  "ablation": {
+    "negatifs_difficiles": {
+      "exploration_web": [
+        655,
+        465
+      ],
+      "affluence": [
+        3994,
+        88
+      ],
+      "erreur_500": [
+        4867,
+        13
+      ],
+      "gros_transfert": [
+        145,
+        4
+      ],
+      "echecs_ssh_repetes": [
+        90,
+        53
+      ],
+      "automatisation": [
+        13699,
+        75
+      ],
+      "compte_service": [
+        0,
+        0
+      ],
+      "sonde": [
+        0,
+        0
+      ]
+    },
+    "hgb": {
+      "ap_par_famille": {
+        "brute_force": 0.8599994889348394,
+        "credential_stuffing": 0.8737545972378491,
+        "web_scan": 0.9379864374751024,
+        "sqli": 0.888020236036664,
+        "ddos": 0.9320223636688847,
+        "exfiltration": 0.36616915711111186,
+        "lateral_movement": 0.16372898443998188
+      },
+      "map_familles_connues": 0.7173830378434906,
+      "rappel_campagnes_budget": 0.5161290322580645
+    },
+    "isolation": {
+      "ap_par_famille": {
+        "brute_force": 0.7706275494953191,
+        "credential_stuffing": 0.2178377125656305,
+        "web_scan": 0.8582315203087526,
+        "sqli": 0.06943471602925595,
+        "ddos": 0.21217250920461975,
+        "exfiltration": 0.08645355618084838,
+        "lateral_movement": 0.04570070383751982
+      },
+      "map_familles_connues": 0.32292260966027797,
+      "rappel_campagnes_budget": 0.3225806451612903
+    },
+    "quantiles": {
+      "ap_par_famille": {
+        "brute_force": 0.2751241754265823,
+        "credential_stuffing": 0.45813570649947605,
+        "web_scan": 0.7258065820270845,
+        "sqli": 0.16722279671305376,
+        "ddos": 0.04142680903612191,
+        "exfiltration": 0.036994557306779585,
+        "lateral_movement": 6.611386703239413e-05
+      },
+      "map_familles_connues": 0.24353953441087575,
+      "rappel_campagnes_budget": 0.2903225806451613
+    },
+    "sans_diversification": {
+      "ap_par_famille": {
+        "brute_force": 0.9373861781117122,
+        "credential_stuffing": 0.8730824494456814,
+        "web_scan": 0.9219932435689131,
+        "sqli": 0.8406152951540994,
+        "ddos": 0.8921229662895448,
+        "exfiltration": 0.7882133323660231,
+        "lateral_movement": 0.9729284132334932
+      },
+      "map_familles_connues": 0.8894774111670668,
+      "rappel_campagnes_budget": 0.5806451612903226
+    }
+  }
+}
