@@ -1,0 +1,16 @@
+.local/
+.venv/
+__pycache__/
+*.py[cod]
+*.csv
+*.parquet
+*.jsonl
+*.log
+*.png
+*.zip
+*.key
+*.pem
+.env*
+.streamlit/secrets.toml
+.pytest_cache/
+reports/

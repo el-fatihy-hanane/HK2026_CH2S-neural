@@ -1,0 +1,91 @@
+name: neural-sentinelle
+services:
+  secrets:
+    image: hk2026/python:3.12.11-slim
+    command:
+      - python
+      - -c
+      - |
+        from pathlib import Path
+        from secrets import token_hex
+        for name in ("owner","console","reader","grafana"):
+            file=Path("/"+name+"/password")
+            if not file.exists():
+                file.write_text(token_hex(32))
+    volumes: [owner:/owner, console:/console, reader:/reader, grafana:/grafana]
+    network_mode: none
+    deploy:
+      resources:
+        limits: {cpus: "0.2", memory: 96M}
+  db:
+    image: hk2026/timescaledb:2.18.2-pg16
+    depends_on:
+      secrets: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_DB: sentinelle
+      POSTGRES_USER: sentinelle
+      POSTGRES_PASSWORD_FILE: /owner/password
+    volumes:
+      - owner:/owner:ro
+      - reader:/reader:ro
+      - console:/console:ro
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sentinelle -d sentinelle && test -f /var/lib/postgresql/data/.hk_charge"]
+      interval: 3s
+      retries: 40
+    deploy:
+      resources:
+        limits: {cpus: "1", memory: 1024M}
+  admin:
+    image: hk2026/python:3.12.11-slim
+    working_dir: /soumission
+    command: ["sh","-ec","pip install --no-index --no-cache-dir --find-links=/soumission/wheels psycopg[binary]==3.2.9 && exec python -B dashboard/admin/app.py"]
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      HK_RESULTATS: /resultats
+      HK_SOUMISSION: /soumission
+    volumes:
+      - ${HK_RESULTATS:?Definir HK_RESULTATS}:/resultats:ro
+      - ..:/soumission:ro
+      - console:/console:ro
+    ports: ["127.0.0.1:8080:8080"]
+    deploy:
+      resources:
+        limits: {cpus: "1", memory: 768M}
+  grafana:
+    image: hk2026/grafana:12.1.0
+    entrypoint: ["/bin/sh","-ec"]
+    command:
+      - 'export HK_DB_PASSWORD=$$(cat /reader/password) GF_SECURITY_ADMIN_PASSWORD=$$(cat /grafana/password); exec /run.sh'
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/sentinelle.json
+    volumes:
+      - reader:/reader:ro
+      - grafana:/grafana:ro
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    deploy:
+      resources:
+        limits: {cpus: "0.75", memory: 512M}
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+volumes:
+  owner:
+  console:
+  reader:
+  grafana:
+  db-data:
