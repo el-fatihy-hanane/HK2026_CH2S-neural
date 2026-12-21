@@ -116,5 +116,3 @@ OpenAI Codex a assisté l’équipe pour l’analyse, les modifications du code,
 Python sous PSF-2.0, FastAPI et Pydantic sous MIT, Uvicorn sous BSD-3-Clause, psycopg sous LGPL-3.0, cryptography sous Apache-2.0 ou BSD, client MinIO et prometheus-client sous Apache-2.0. Images TimescaleDB sous licences Apache-2.0 et Timescale, MinIO et Grafana sous AGPL-3.0 avec exceptions des composants, Prometheus et exporteurs sous Apache-2.0. Détails dans les métadonnées des roues et la liste de licences du kit. pytest sous MIT est un outil de développement externe. Aucune dépendance de production téléchargée.
 
 Les compléments de la [phase 2](HK2026_PHASE2_neural-hack/README.md) et de [Streamlit](sentinelle_streamlit/README.md) précisent les contributions, la provenance des outils et les licences associées.
-
-Nous remercions **M. Dario SALERNI** pour la conception du challenge, ainsi que les membres du jury et les organisateurs de **DATAVERSE 5.0**.
