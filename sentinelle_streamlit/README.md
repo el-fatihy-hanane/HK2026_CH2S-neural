@@ -1,12 +1,13 @@
-# Neural_Hack Sentinelle
-Security Intelligence & Investigation Platform
+# SENTINELLE · Extension Streamlit
 
-Extension autonome du projet pédagogique HK 2026. Les onze vues exploitent les sorties de Sentinelle et la console locale en lecture seule. Le modèle et les livrables des phases 1 et 2 restent sur leur branche de référence. Cette extension ne fait pas partie du ZIP officiel.
+Les onze vues exploitent les sorties de phase 2 et consultent la console locale en lecture seule. Cette extension est extérieure au rendu officiel.
 
-## Démarrer sur le poste de l’équipe
+## Lancement depuis la racine du dépôt
+
+Après [installation et prédiction](../README.md), conserver la variable `HK_RESULTATS` dans la session PowerShell.
 
 ~~~powershell
-cd "C:\Users\fatih\Downloads\Phase 1 HK_2026\HK2026_neural-hack\sentinelle_streamlit"
+Set-Location .\sentinelle_streamlit
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File start.ps1
 ~~~
 
@@ -21,15 +22,15 @@ Les scripts utilisent la version Windows de Python 3.12. Le processus écoute su
 ## Installation sur un autre poste Windows
 
 ~~~powershell
-git clone --branch phase2/sentinelle-extension https://github.com/el-fatihy-hanane/HK2026_CH2S-neural.git
+git clone https://github.com/el-fatihy-hanane/HK2026_CH2S-neural.git
 cd HK2026_CH2S-neural\sentinelle_streamlit
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:HK_RESULTATS = (Resolve-Path 'D:\resultats-autorises').Path
+$env:HK_RESULTATS = (Resolve-Path -LiteralPath (Read-Host 'Dossier des résultats autorisés')).Path
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File start.ps1
 ~~~
 
-Remplacer le dossier d’exemple par le chemin local autorisé contenant predictions.csv, alertes.jsonl et qualite.json. Le quatrième fichier, rapport_validation.json, est lu depuis le dossier frère HK2026_PHASE2_neural-hack. Sans HK_RESULTATS le script cherche le dossier de travail initial de l’équipe. Aucune donnée brute ni base de décisions n’est distribuée. L’installation des bibliothèques exige un accès initial au registre ou un répertoire de roues installé avec pip --no-index --find-links. Le fonctionnement ultérieur est local, télémétrie désactivée. Le ZIP et le modèle ne sont consultés que pour leur taille.
+Indiquer le chemin du dossier contenant predictions.csv, alertes.jsonl et qualite.json. Le quatrième fichier, rapport_validation.json, est lu depuis le dossier frère HK2026_PHASE2_neural-hack. Définir HK_RESULTATS explicitement sur chaque nouveau poste. Aucune donnée brute ni base de décisions n’est distribuée. L’installation des bibliothèques exige un accès initial au registre ou un répertoire de roues installé avec pip --no-index --find-links. Le fonctionnement ultérieur est local, télémétrie désactivée. Le ZIP et le modèle ne sont consultés que pour leur taille.
 
 Un lot différent du contexte de la console désactive le rattachement des preuves et des décisions. Le bouton Actualiser renouvelle les lectures de services. Après remplacement des sorties, recharger le navigateur. Le cache de données dépend des chemins, tailles et dates de modification. Les fichiers de décision ou d’enquête exportés doivent rester confidentiels.
 
