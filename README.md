@@ -2,7 +2,6 @@
 
 **CH2S Neural · Hackathon DATAVERSE 5.0 · 2026**
 
-**2ᵉ place nationale parmi 55 équipes**
 
 Hanane El Fatihy · Hajar Elkhouchali · Chaimaâ SAYAHI · Salma BEN-TAHIR
 
