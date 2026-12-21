@@ -21,8 +21,3 @@ train.py ajuste model.joblib sur les 21 fichiers. predict.py traite le lot deman
 - [Démarrage PowerShell](START_HERE.md) et [console](dashboard/README.md)
 - [Fiche modèle](MODEL_CARD.md), [architecture](ARCHITECTURE.md), [variables](VARIABLES.md) et [mesures](rapport_validation.json)
 - [Matrice de conformité](CONFORMITE.md), [démonstration](GUIDE_DEMONSTRATION.md), [notes orales](GUIDE_EQUIPE.md) et [présentation](presentation/HK2026_PHASE2_neural-hack.pdf)
-
-## Transparence
-OpenAI Codex a servi à lire le kit, concevoir et écrire le code, lancer les expériences, corriger les défauts, créer la console, rédiger les documents et composer les diapositives. Les scripts officiels de mesure et de contrôle restent externes et inchangés. Le tableau de bord reprend le gabarit du kit. La démonstration réutilise les fonctions du générateur de développement et du laboratoire de phase 1. Mesure RSS locale par psutil, composition PDF par ReportLab, hors exécution du jury. Les contrôles automatisés incluent le validateur officiel, les essais de permutation et le recalcul des explications. L’analyste a explicitement choisi et autorisé l’escalade illustrée en diapositive 8. Aucune répétition collective n’est présumée.
-
-Données et sujet confidentiels jusqu’à proclamation. Aucune action de blocage, de diffusion ou de remise automatique.
